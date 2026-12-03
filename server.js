@@ -188,6 +188,7 @@ app.post('/api/undo/:auditId', auth, admin, async (req, res) => {
   if (!a || a.undone) return res.status(404).json({ error: 'مش ممكن التراجع' });
   const last = await q('SELECT id FROM audit WHERE fleet_id=$1 AND undone=FALSE ORDER BY id DESC LIMIT 1', [a.fleet_id]);
   if (last.rows[0].id !== a.id) return res.status(409).json({ error: 'تراجع عن آخر تعديل الأول' });
+  const rowBefore = await getRow(a.fleet_id);
   const b = a.before ? JSON.parse(a.before) : null;
   if (a.action === 'add') await q('UPDATE fleet SET deleted=TRUE WHERE id=$1', [a.fleet_id]);
   else {
@@ -196,6 +197,9 @@ app.post('/api/undo/:auditId', auth, admin, async (req, res) => {
     await q(`UPDATE fleet SET deleted=FALSE, ${set.map((k, i) => k + '=$' + (i + 2)).join(',')} WHERE id=$1`, [a.fleet_id, ...vals]);
   }
   await q('UPDATE audit SET undone=TRUE WHERE id=$1', [a.id]);
+  // record the undo itself, so a reverted change is never invisible in the log
+  const rowAfter = await getRow(a.fleet_id);
+  await log(req.user.u, 'undo', a.fleet_id, rowBefore ? shape(rowBefore) : (b || null), rowAfter ? shape(rowAfter) : null);
   res.json({ ok: 1 });
 });
 
