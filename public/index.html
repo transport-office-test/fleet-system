@@ -94,7 +94,7 @@ th{background:var(--navy);color:#fff;padding:11px 8px;font-size:12.5px;position:
 .sh table{width:100%;border-collapse:collapse;font-size:13px}.sh th{background:#eef2f8;color:#0b2a5b;padding:6px;border:1px solid #dfe5ef}.sh td{padding:6px;border:1px solid #dfe5ef;text-align:center}
 .sh .im{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sh .im div{border:1px solid #dfe5ef;border-radius:10px;padding:6px;text-align:center;page-break-inside:avoid;break-inside:avoid}.sh .im img{width:100%;max-height:300px;object-fit:contain;border-radius:6px}.sh .im small{display:block;font-size:12px;margin-top:4px;color:#33425d}
 .sh .ft{margin-top:16px;color:#6b7a93;font-size:11px;border-top:1px solid #dfe5ef;padding-top:8px;display:flex;justify-content:space-between}
-@media print{html,body{background:#fff!important}@page{size:A4;margin:8mm}body>*:not(#sheet){display:none!important}#sheet{display:block!important;position:static!important}.sh{width:auto;padding:0}}
+@media print{html,body{background:#fff!important}body>*:not(#sheet){display:none!important}#sheet{display:block!important;position:static!important}.sh{width:794px}}
 @media(max-width:760px){}
 </style></head><body>
 <div id="app"></div><div id="sheet" style="position:fixed;left:-9999px;top:0"></div>
@@ -179,6 +179,9 @@ async function log(){
  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{await api('/api/undo/'+b.dataset.u,{method:'POST'});await load();toast('تم التراجع');log()}catch(e){toast(e.message)}})}
 function overlay(html){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dw">${html}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
 
+const PAPER={A4:[210,297],A5:[148,210],A3:[297,420]};
+const paper=()=>{const k=localStorage.getItem('paper');return PAPER[k]?k:'A4'};
+function paperStyle(){const k=paper(),w=PAPER[k][0];let t=document.getElementById('pstyle');if(!t){t=document.createElement('style');t.id='pstyle';document.head.appendChild(t)}t.textContent=`@media print{@page{size:${k};margin:0}.sh{zoom:${(w/210).toFixed(4)}}}`}
 async function buildSheet(r,docs){
  const a=st(r.car_exp),b=st(r.drv_exp);const now=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
  const imgs=docs.filter(d=>d.mime.startsWith('image'));const pdfs=docs.filter(d=>!d.mime.startsWith('image'));
@@ -198,14 +201,14 @@ async function buildSheet(r,docs){
  return el;
 }
 function loadScript(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>rej(new Error('تعذر تحميل أداة PDF'));document.head.appendChild(s)})}
-async function printFile(r){const docs=await api('/api/fleet/'+r.id+'/docs');await buildSheet(r,docs);setTimeout(()=>window.print(),150)}
+async function printFile(r){paperStyle();const docs=await api('/api/fleet/'+r.id+'/docs');await buildSheet(r,docs);setTimeout(()=>window.print(),150)}
 async function pdfFile(r){
  try{toast('جاري تجهيز الـPDF…');const docs=await api('/api/fleet/'+r.id+'/docs');const el=await buildSheet(r,docs);
   if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
   if(!window.jspdf)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-  const sh=el.querySelector('.sh');el.style.cssText='position:fixed;left:-9999px;top:0';const PH=794*297/210;for(const e of sh.querySelectorAll('.nm,.gr,.lc2,table,h3,.im>div,.ft')){const o=sh.getBoundingClientRect(),b=e.getBoundingClientRect();const top=b.top-o.top,h=b.height;const pg=Math.floor(top/PH);if(h<PH-40&&Math.floor((top+h-1)/PH)!==pg){e.style.marginTop=((pg+1)*PH-top+24)+'px'}}const cv=await html2canvas(sh,{scale:2,backgroundColor:'#fff',useCORS:true});
-  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});const W=210,H=297;const ph=Math.floor(cv.width*H/W);let y=0,first=true;
+  const sh=el.querySelector('.sh');el.style.cssText='position:fixed;left:-9999px;top:0';const [pw,phh]=PAPER[paper()];const PH=794*phh/pw;for(const e of sh.querySelectorAll('.nm,.gr,.lc2,table,h3,.im>div,.ft')){const o=sh.getBoundingClientRect(),b=e.getBoundingClientRect();const top=b.top-o.top,h=b.height;const pg=Math.floor(top/PH);if(h<PH-40&&Math.floor((top+h-1)/PH)!==pg){e.style.marginTop=((pg+1)*PH-top+24)+'px'}}const cv=await html2canvas(sh,{scale:2,backgroundColor:'#fff',useCORS:true});
+  const [W,H]=PAPER[paper()];const pdf=new jspdf.jsPDF({unit:'mm',format:[W,H]});const ph=Math.floor(cv.width*H/W);let y=0,first=true;
   // slice at safe points: simple fixed slicing
   while(y<cv.height){const h=Math.min(ph,cv.height-y);const c2=document.createElement('canvas');c2.width=cv.width;c2.height=h;c2.getContext('2d').drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(!first)pdf.addPage();pdf.addImage(c2.toDataURL('image/jpeg',.92),'JPEG',0,0,W,h*W/cv.width);first=false;y+=h}
   pdf.save('ملف-'+(r.driver||r.plate||r.id)+'.pdf');toast('تم تنزيل الـPDF')
@@ -217,7 +220,7 @@ async function profile(id){
  <div class="two pf"><div class="card"><small>السيارة</small><br><b>${esc(r.vtype)} ${esc(r.model)}</b><br>${esc(r.plate)}<br>${esc(r.affil)}</div><div class="card"><small>رخصة السيارة</small><br><b>${esc(r.car_exp)}</b><br><span class="b ${a[0]}">${a[1]}</span></div></div>
  <div class="two pf" style="margin-top:10px"><div class="card"><small>رخصة السائق</small><br><b>${esc(r.drv_exp)}</b><br><span class="b ${b[0]}">${b[1]}</span></div><div class="card"><small>ملاحظات</small><br>${esc(r.notes)||'-'}</div></div>
  <h3 style="margin:16px 0 8px">الوثائق</h3><div class="dg">${DOCK.map((k,i)=>{const f=byKind(k);return`<div class="dc"><div class="th" data-open="${f[0]?f[0].id:''}" data-mime="${f[0]?f[0].mime:''}">${f[0]&&f[0].mime.startsWith('image')?`<img src="/api/docs/${f[0].id}" loading="lazy">`:f[0]?'PDF':'لا توجد صورة'}</div><small>${DOCN[i]}</small><br><span class="b ${r.docs[i]?'g':'r'}">${r.docs[i]?'مكتمل':'ناقص'}</span>${isAdmin()?`<div style="margin-top:6px"><button class="sm" data-up="${k}">📷 تصوير / رفع</button></div>`:''}${f[0]&&isAdmin()?`<div style="margin-top:4px"><button class="sec sm" data-del="${f[0].id}">حذف</button></div>`:''}</div>`}).join('')}</div>
- <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">${isAdmin()?'<button id="ed">تعديل البيانات</button><button class="sec" id="rm" style="color:var(--bad)">حذف السجل</button>':''}<button class="sec" id="hi">سجل التعديلات</button><button id="pr" style="background:#0b7a3b">${ic('doc')} طباعة</button><button id="pd" class="red">${ic('down')} PDF</button></div><div id="hist"></div>
+ <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">${isAdmin()?'<button id="ed">تعديل البيانات</button><button class="sec" id="rm" style="color:var(--bad)">حذف السجل</button>':''}<button class="sec" id="hi">سجل التعديلات</button><select id="pp" style="width:auto;padding:9px 12px;font-weight:700"><option value="A4">ورق A4</option><option value="A5">ورق A5</option><option value="A3">ورق A3</option></select><button id="pr" style="background:#0b7a3b">${ic('doc')} طباعة</button><button id="pd" class="red">${ic('down')} PDF</button></div><div id="hist"></div>
  <input type="file" id="fi" accept="image/*,application/pdf" capture="environment" hidden>`);
  o.querySelector('#x').onclick=()=>o.remove();
  o.querySelectorAll('[data-open]').forEach(t=>t.onclick=()=>{if(t.dataset.open)window.open('/api/docs/'+t.dataset.open,'_blank')});
@@ -227,7 +230,7 @@ async function profile(id){
  o.querySelectorAll('[data-del]').forEach(bt=>bt.onclick=async()=>{if(confirm('حذف الوثيقة؟')){await api('/api/docs/'+bt.dataset.del,{method:'DELETE'});await load();o.remove();profile(id)}});
  if(o.querySelector('#ed'))o.querySelector('#ed').onclick=()=>{o.remove();editor(r)};
  if(o.querySelector('#rm'))o.querySelector('#rm').onclick=async()=>{if(confirm('تأكيد حذف السجل؟ (ممكن التراجع من سجل التعديلات)')){await api('/api/fleet/'+id,{method:'DELETE'});await load();o.remove();render();toast('تم الحذف')}};
- o.querySelector('#pr').onclick=()=>printFile(r);o.querySelector('#pd').onclick=()=>pdfFile(r);
+ o.querySelector('#pp').value=paper();o.querySelector('#pp').onchange=e=>localStorage.setItem('paper',e.target.value);o.querySelector('#pr').onclick=()=>printFile(r);o.querySelector('#pd').onclick=()=>pdfFile(r);
  o.querySelector('#hi').onclick=async()=>{const l=await api('/api/audit?id='+id);o.querySelector('#hist').innerHTML='<h3 style="margin:14px 0 6px">التعديلات</h3>'+(l.map(a=>`<div style="padding:6px 0;border-bottom:1px solid #eee;font-size:13px">${new Date(a.ts).toLocaleString('ar-EG')} · ${esc(a.username)} · ${a.action}</div>`).join('')||'لا يوجد')}}
 function prep(f){return new Promise((res,rej)=>{if(f.type==='application/pdf'){if(f.size>2e6)return rej(new Error('الـPDF أكبر من 2 ميجا'));const fr=new FileReader();fr.onload=()=>res({mime:f.type,data:fr.result.split(',')[1]});return fr.readAsDataURL(f)}
  const img=new Image();img.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res({mime:'image/jpeg',data:c.toDataURL('image/jpeg',.72).split(',')[1]})};img.onerror=()=>rej(new Error('الصورة مش مقروءة'));img.src=URL.createObjectURL(f)})}
