@@ -25,6 +25,8 @@ async function init() {
   await q(`CREATE TABLE IF NOT EXISTS docs(id SERIAL PRIMARY KEY, fleet_id INT, kind TEXT, filename TEXT, mime TEXT, data TEXT, expiry TEXT, created_at TEXT, created_by TEXT)`);
   await q(`CREATE TABLE IF NOT EXISTS audit(id SERIAL PRIMARY KEY, ts TEXT, username TEXT, action TEXT, fleet_id INT, before TEXT, after TEXT, undone BOOLEAN DEFAULT FALSE)`);
   await q(`CREATE TABLE IF NOT EXISTS users(id SERIAL PRIMARY KEY, username TEXT UNIQUE, hash TEXT, role TEXT)`);
+  await q(`ALTER TABLE users ADD COLUMN IF NOT EXISTS name TEXT`);
+  await q(`CREATE TABLE IF NOT EXISTS account_requests(id SERIAL PRIMARY KEY, name TEXT, username TEXT, job TEXT, phone TEXT, hash TEXT, status TEXT DEFAULT 'pending', created_at TEXT)`);
   const c = await q('SELECT count(*)::int AS n FROM fleet');
   if (c.rows[0].n === 0) {
     for (const r of seed) {
@@ -56,10 +58,55 @@ app.post('/api/login', async (req, res) => {
   const { username, password } = req.body || {};
   const r = await q('SELECT * FROM users WHERE username=$1', [String(username || '')]);
   const u = r.rows[0];
+  if (!u) {
+    const pr = await q(`SELECT * FROM account_requests WHERE username=$1 AND status='pending'`, [String(username || '')]);
+    if (pr.rows[0] && bcrypt.compareSync(String(password || ''), pr.rows[0].hash)) return res.status(403).json({ error: 'طلب حسابك لسه تحت المراجعة عند المدير' });
+  }
   if (!u || !bcrypt.compareSync(String(password || ''), u.hash)) { tries[k].push(now); return res.status(401).json({ error: 'بيانات الدخول غلط' }); }
   const t = jwt.sign({ u: u.username, role: u.role }, SECRET, { expiresIn: '12h' });
   res.setHeader('Set-Cookie', `t=${t}; HttpOnly; Path=/; SameSite=Strict; Max-Age=43200${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
   res.json({ username: u.username, role: u.role });
+});
+const regTries = {};
+app.post('/api/register', async (req, res) => {
+  const k = req.ip; const now = Date.now();
+  regTries[k] = (regTries[k] || []).filter(t => now - t < 3600000);
+  if (regTries[k].length >= 5) return res.status(429).json({ error: 'طلبات كتير، جرب بعد ساعة' });
+  const b = req.body || {};
+  const name = String(b.name || '').trim().slice(0, 80), username = String(b.username || '').trim().toLowerCase(), job = String(b.job || '').trim().slice(0, 80), phone = String(b.phone || '').trim().slice(0, 30), password = String(b.password || '');
+  if (name.length < 3) return res.status(400).json({ error: 'اكتب الاسم الكامل' });
+  if (!/^[a-z0-9._]{3,30}$/.test(username)) return res.status(400).json({ error: 'اسم المستخدم حروف إنجليزي وأرقام فقط (3 حروف على الأقل)' });
+  if (password.length < 8) return res.status(400).json({ error: 'كلمة المرور لازم 8 حروف أو أرقام على الأقل' });
+  const ex = await q(`SELECT 1 FROM users WHERE username=$1 UNION SELECT 1 FROM account_requests WHERE username=$1 AND status='pending'`, [username]);
+  if (ex.rows.length) return res.status(409).json({ error: 'اسم المستخدم ده مستخدم، اختار غيره' });
+  regTries[k].push(now);
+  await q(`INSERT INTO account_requests(name,username,job,phone,hash,created_at) VALUES($1,$2,$3,$4,$5,$6)`, [name, username, job, phone, bcrypt.hashSync(password, 10), new Date().toISOString()]);
+  res.json({ ok: 1 });
+});
+app.get('/api/requests', auth, admin, async (req, res) => {
+  const r = await q(`SELECT id,name,username,job,phone,created_at FROM account_requests WHERE status='pending' ORDER BY id`);
+  const u = await q(`SELECT id,username,name,role FROM users ORDER BY id`);
+  res.json({ requests: r.rows, users: u.rows });
+});
+app.post('/api/requests/:id/approve', auth, admin, async (req, res) => {
+  const r = await q(`SELECT * FROM account_requests WHERE id=$1 AND status='pending'`, [+req.params.id]);
+  const a = r.rows[0]; if (!a) return res.status(404).json({ error: 'الطلب مش موجود' });
+  const ex = await q('SELECT 1 FROM users WHERE username=$1', [a.username]);
+  if (ex.rows.length) return res.status(409).json({ error: 'اسم المستخدم موجود بالفعل' });
+  await q('INSERT INTO users(username,hash,role,name) VALUES($1,$2,$3,$4)', [a.username, a.hash, 'user', a.name]);
+  await q(`UPDATE account_requests SET status='approved' WHERE id=$1`, [a.id]);
+  res.json({ ok: 1 });
+});
+app.post('/api/requests/:id/reject', auth, admin, async (req, res) => {
+  await q(`UPDATE account_requests SET status='rejected' WHERE id=$1 AND status='pending'`, [+req.params.id]);
+  res.json({ ok: 1 });
+});
+app.delete('/api/users/:id', auth, admin, async (req, res) => {
+  const r = await q('SELECT * FROM users WHERE id=$1', [+req.params.id]);
+  const u = r.rows[0]; if (!u) return res.status(404).json({ error: 'مش موجود' });
+  if (u.role === 'admin') return res.status(400).json({ error: 'مينفعش تحذف المدير' });
+  await q('DELETE FROM users WHERE id=$1', [u.id]);
+  res.json({ ok: 1 });
 });
 app.post('/api/logout', (req, res) => { res.setHeader('Set-Cookie', 't=; Path=/; Max-Age=0'); res.json({ ok: 1 }); });
 app.get('/api/me', auth, (req, res) => res.json({ username: req.user.u, role: req.user.role }));

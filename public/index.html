@@ -103,6 +103,30 @@ th{background:var(--navy);color:#fff;padding:11px 8px;font-size:12.5px;position:
 .sh .ft{margin-top:16px;color:#6b7a93;font-size:11px;border-top:1px solid #dfe5ef;padding-top:8px;display:flex;justify-content:space-between}
 @media print{html,body{background:#fff!important}body>*:not(#sheet){display:none!important}#sheet{display:block!important;position:static!important}.sh{width:794px}}
 @media(max-width:760px){}
+.lk{display:block;margin-top:14px;color:var(--navy);font-weight:700;cursor:pointer;font-size:14px}.lk:hover{text-decoration:underline}.okbox{width:56px;height:56px;border-radius:50%;background:var(--okb);color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}.okbox svg{width:30px;height:30px}nav a{position:relative}.nb{background:var(--red);color:#fff;border-radius:20px;font-size:11px;font-style:normal;font-weight:800;padding:0 6px;min-width:18px;text-align:center;line-height:18px;position:absolute;top:2px;left:6px}@media(max-width:760px){.acr .mn{flex:1 1 55%!important}.acr .mn small{display:block;line-height:1.5}.acr .dt{display:none}.acr>div:last-child:not(.mn){width:100%;order:5}.acr>div:last-child:not(.mn) button{flex:1}}/*V1*/
+:root{--navy:#0b2a5b;--navy2:#123d82;--or:#f26a1b;--or2:#ffede1;--bg:#f4f6fa;--line:#e2e7f0}
+body{background:var(--bg);letter-spacing:0}
+header{background:#fff;color:var(--navy);box-shadow:0 1px 0 var(--line),0 6px 20px #0b2a5b0d;border-bottom:3px solid var(--or);height:68px}
+nav a{color:#51607b;border-radius:10px;font-weight:600}nav a:hover{background:#f0f3f9;color:var(--navy)}nav a.on{background:var(--navy);color:#fff;box-shadow:0 4px 12px #0b2a5b33}
+.hact button{background:#f0f3f9;color:var(--navy);font-weight:700}.hact button:hover{background:#e4e9f2;filter:none}
+.card{border:1px solid var(--line);box-shadow:0 1px 3px #0b2a5b0d;border-radius:14px}
+.kp .card{border-top:3px solid var(--or);border-radius:14px}.kp .ico{border-radius:12px}
+.kp b{font-size:28px;color:var(--navy)}
+.pg h2{font-size:23px;color:var(--navy);font-weight:800}
+.hero{background:linear-gradient(135deg,#0b2a5b 0%,#16408a 100%);border-radius:16px;box-shadow:0 8px 24px #0b2a5b33;border-bottom:4px solid var(--or)}
+.search{border-radius:12px;box-shadow:0 4px 14px #0003}
+button.red{background:var(--or)}button{border-radius:10px}
+th{background:#f0f3f9;color:var(--navy);border-bottom:2px solid var(--or);font-weight:800}tbody tr:nth-child(even) td{background:#fafbfd}tr.row:hover td{background:var(--or2)}
+.chip{box-shadow:none;border:1px solid var(--line)}.chip.on{background:var(--navy);border-color:var(--navy)}
+.res .it:hover,.ar:hover,.tr2:hover{background:var(--or2)}
+.av{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:12px}
+.mc,.mb,.tl .ev,.col .it{border:1px solid var(--line);box-shadow:none}
+input:focus,select:focus{outline:3px solid #f26a1b33;border-color:var(--or)}
+#login{max-width:420px;margin:0 auto;padding:0 16px}
+body:has(#login){background:linear-gradient(180deg,var(--navy) 0,var(--navy) 300px,var(--bg) 300px) fixed no-repeat}
+#login .card{margin-top:70px;padding:34px 32px;border-radius:18px;border:0;border-top:4px solid var(--or);box-shadow:0 20px 50px #0b2a5b40}
+#login button{background:var(--or);width:100%;padding:13px}
+@media(max-width:760px){nav{border-top:1px solid var(--line)}nav a.on{background:var(--or2);color:var(--or);box-shadow:none}header{height:58px}}
 </style></head><body>
 <div id="app"></div><div id="sheet" style="position:fixed;left:-9999px;top:0"></div>
 <script>
@@ -110,7 +134,7 @@ const $=s=>document.querySelector(s);
 const KINDS=[['car_license','رخصة السيارة'],['driver_license','رخصة السائق'],['drug_test','تحليل مخدرات'],['medical','باطنة ونظر'],['police_record','فيش'],['safe_driving','قيادة آمنة'],['other','أخرى']];
 const DOCN=['رخصة السيارة','رخصة السائق','تحليل مخدرات','باطنة ونظر','فيش','قيادة آمنة'];
 const DOCK=['car_license','driver_license','drug_test','medical','police_record','safe_driving'];
-let me=null,data=[],view='home',filter='all',query='';
+let me=null,pend=[],ulist=[],regMode=false,data=[],view='home',filter='all',query='';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const days=s=>s?Math.round((new Date(s+'T00:00:00')-today())/864e5):null;
@@ -122,21 +146,35 @@ const isAdmin=()=>me&&me.role==='admin';
 const stats=()=>{let ce=0,cs=0,de=0,ds=0,full=0,tot=0;data.forEach(r=>{const a=days(r.car_exp),b=days(r.drv_exp);if(a!==null){a<0?ce++:a<=90&&cs++}if(b!==null){b<0?de++:b<=90&&ds++}r.docs.forEach(x=>{tot++;x&&full++})});return{ce,cs,de,ds,full,tot}};
 
 
-const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',car:'<path d="M5 16V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1"/><circle cx="16.5" cy="19" r="1"/>',alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',down:'<path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',up:'<path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',check:'<path d="m5 12 5 5 9-10"/>'};
+const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',car:'<path d="M5 16V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1"/><circle cx="16.5" cy="19" r="1"/>',alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',down:'<path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',up:'<path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',check:'<path d="m5 12 5 5 9-10"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]||''}</svg>`;
 const ini=n=>String(n||'?').trim().charAt(0)||'?';
 async function boot(){try{me=await api('/api/me');await load()}catch(e){me=null}render()}
-async function load(){data=await api('/api/fleet')}
+async function load(){data=await api('/api/fleet');if(me&&me.role==='admin'){try{const r=await api('/api/requests');pend=r.requests;ulist=r.users}catch(e){}}}
 function render(){
  const app=$('#app');
- if(!me){app.innerHTML=`<div id="login"><div class="card"><img src="/logo.png" alt="" style="width:150px;display:block;margin:0 auto 8px"><h2 style="margin:4px 0 2px">أسطول مكتب الثعلب</h2><p style="color:var(--mu);margin-bottom:16px">السويدي إيجيتك · إدارة الحركة</p><div class="fl"><input id="u" placeholder="اسم المستخدم" autocomplete="username"></div><div class="fl"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div><button class="red" style="width:100%;margin-top:8px" id="lg">دخول</button><p id="le" style="color:var(--bad);margin-top:10px"></p></div></div>`;
+ if(!me){const lgo='<img src="/logo.png" alt="" style="width:150px;display:block;margin:0 auto 8px"><h2 style="margin:4px 0 2px">أسطول مكتب الثعلب</h2><p style="color:var(--mu);margin-bottom:16px">إدارة الحركة</p>';
+  if(regMode){app.innerHTML=`<div id="login"><div class="card">${lgo}<h3 style="margin-bottom:10px">طلب حساب جديد</h3><div class="fl"><input id="rn" placeholder="الاسم الكامل"></div><div class="fl"><input id="ru" placeholder="اسم المستخدم (إنجليزي)" autocomplete="off" dir="ltr" style="text-align:right"></div><div class="fl"><input id="rj" placeholder="الوظيفة (اختياري)"></div><div class="fl"><input id="rp" placeholder="رقم الموبايل (اختياري)" inputmode="tel"></div><div class="fl"><input id="rw" type="password" placeholder="كلمة المرور (8 حروف أو أرقام على الأقل)" autocomplete="new-password"></div><button class="red" style="width:100%;margin-top:8px" id="rg">إرسال الطلب</button><p id="le" style="color:var(--bad);margin-top:10px"></p><a class="lk" id="bk">رجوع لتسجيل الدخول</a></div></div>`;
+   $('#bk').onclick=()=>{regMode=false;render()};
+   $('#rg').onclick=async()=>{try{await api('/api/register',{method:'POST',body:{name:$('#rn').value,username:$('#ru').value,job:$('#rj').value,phone:$('#rp').value,password:$('#rw').value}});app.innerHTML=`<div id="login"><div class="card">${lgo}<div class="okbox">${ic('check')}</div><h3>تم إرسال طلبك</h3><p style="color:var(--mu);margin:8px 0 16px">هيتم مراجعته من المدير، وبعد الموافقة تقدر تدخل بنفس اسم المستخدم وكلمة المرور.</p><button class="red" id="bk">رجوع لتسجيل الدخول</button></div></div>`;$('#bk').onclick=()=>{regMode=false;render()}}catch(e){$('#le').textContent=e.message}};return}
+  app.innerHTML=`<div id="login"><div class="card">${lgo}<div class="fl"><input id="u" placeholder="اسم المستخدم" autocomplete="username"></div><div class="fl"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div><button class="red" style="width:100%;margin-top:8px" id="lg">دخول</button><p id="le" style="color:var(--bad);margin-top:10px"></p><a class="lk" id="rq">طلب حساب جديد</a></div></div>`;
+  $('#rq').onclick=()=>{regMode=true;render()};
   const go=async()=>{try{me=await api('/api/login',{method:'POST',body:{username:$('#u').value,password:$('#p').value}});await load();render()}catch(e){$('#le').textContent=e.message}};
   $('#lg').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};return}
- const tabs=[['home','بحث','search'],['grid','السجل','grid'],['alerts','التنبيهات','bell'],['log','التعديلات','clock']];
- app.innerHTML=`<header><img class="hl" src="/logo-b-dark.png" alt="أسطول مكتب الثعلب"><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${ic(t[2])}<span>${t[1]}</span></a>`).join('')}</nav><div class="hact"><a href="/api/export.xlsx"><button>${ic('down')}<span>تصدير Excel</span></button></a><button id="lo">${ic('out')}<span>خروج</span></button></div></header><main id="m"></main>`;
+ const tabs=[['home','بحث','search'],['grid','السجل','grid'],['alerts','التنبيهات','bell'],['log','التعديلات','clock']];if(me.role==='admin')tabs.push(['acc','الحسابات','user']);
+ app.innerHTML=`<header><img class="hl" src="/logo-b-light.png" alt="أسطول مكتب الثعلب"><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='acc'&&pend.length?`<em class="nb">${pend.length}</em>`:''}</a>`).join('')}</nav><div class="hact"><a href="/api/export.xlsx"><button>${ic('down')}<span>تصدير Excel</span></button></a><button id="lo">${ic('out')}<span>خروج</span></button></div></header><main id="m"></main>`;
  document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{view=a.dataset.v;render()});
  $('#lo').onclick=async()=>{await api('/api/logout',{method:'POST'});me=null;render()};
- ({home,grid,alerts,log})[view]();
+ ({home,grid,alerts,log,acc})[view]();
+}
+
+function acc(){
+ const fd=t=>t?new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'long'}):'';
+ $('#m').innerHTML=`<div class="pg"><div><h2>الحسابات</h2><small>طلبات الحساب الجديدة والمستخدمين الحاليين</small></div></div><div class="card" style="margin-bottom:18px"><h3 style="margin-bottom:8px">طلبات في الانتظار (${pend.length})</h3>${pend.map(r=>`<div class="ar acr" style="cursor:default"><div class="av">${esc(ini(r.name))}</div><div class="mn"><b>${esc(r.name)}</b><small>${esc(r.username)}${r.job?' · '+esc(r.job):''}${r.phone?' · '+esc(r.phone):''}</small></div><span class="dt">${fd(r.created_at)}</span><div style="display:flex;gap:6px"><button class="sm" data-ap="${r.id}">${ic('check')}موافقة</button><button class="sm sec" data-rj="${r.id}">رفض</button></div></div>`).join('')||'<p style="padding:14px;color:var(--mu)">مفيش طلبات جديدة</p>'}</div><div class="card"><h3 style="margin-bottom:8px">المستخدمين (${ulist.length})</h3>${ulist.map(u=>`<div class="ar acr" style="cursor:default"><div class="av">${esc(ini(u.name||u.username))}</div><div class="mn"><b>${esc(u.name||u.username)}</b><small>${esc(u.username)}</small></div><span class="b ${u.role==='admin'?'y':'n'}">${u.role==='admin'?'مدير':'مشاهدة فقط'}</span>${u.role==='admin'?'':`<button class="sm sec" data-rm="${u.id}">حذف</button>`}</div>`).join('')}</div>`;
+ const act=async(u,m)=>{try{await api(u,{method:m});await load();render()}catch(e){alert(e.message)}};
+ document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>act('/api/requests/'+b.dataset.ap+'/approve','POST'));
+ document.querySelectorAll('[data-rj]').forEach(b=>b.onclick=()=>act('/api/requests/'+b.dataset.rj+'/reject','POST'));
+ document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(confirm('حذف المستخدم ده؟'))act('/api/users/'+b.dataset.rm,'DELETE')});
 }
 function kpis(){const s=stats();const k=(ico,bg,fg,l,v,sub)=>`<div class="card"><div class="ico" style="background:${bg};color:${fg}">${ic(ico)}</div><div><small>${l}</small><b style="color:${fg}">${v}</b><span class="sub">${sub||'&nbsp;'}</span></div></div>`;
  return`<div class="kp">${k('car','#e6eefb','#0b2a5b','إجمالي السيارات',data.length,'سيارة وسائق')}${k('alert','#fde3e3','#c4121b','رخص منتهية',s.ce+s.de,s.ce+' سيارة · '+s.de+' سائق')}${k('clock','#fff1c9','#a86a00','تنتهي خلال 90 يوم',s.cs+s.ds,s.cs+' سيارة · '+s.ds+' سائق')}${k('doc','#dcf6e6','#0b7a3b','اكتمال المستندات',(s.tot?Math.round(s.full/s.tot*100):0)+'%',s.full+' من '+s.tot)}</div>`}
@@ -220,7 +258,7 @@ async function buildSheet(r,docs){
  const imgs=docs.filter(d=>d.mime.startsWith('image'));const pdfs=docs.filter(d=>!d.mime.startsWith('image'));
  const kn=Object.fromEntries(KINDS);
  const chip=x=>`<span class="b ${x[0]}">${x[1]}</span>`;
- const html=`<div class="sh"><div class="hd"><div class="lg"><div class="lo"><img src="/logo-mark.png" style="width:100%;height:100%;object-fit:contain"></div><div><h1>ملف سائق وسيارة</h1><div class="sb">أسطول مكتب الثعلب · السويدي إيجيتك</div></div></div><div class="sb">تاريخ الطباعة: ${now}</div></div>
+ const html=`<div class="sh"><div class="hd"><div class="lg"><div class="lo"><img src="/logo-mark.png" style="width:100%;height:100%;object-fit:contain"></div><div><h1>ملف سائق وسيارة</h1><div class="sb">أسطول مكتب الثعلب · إدارة الحركة</div></div></div><div class="sb">تاريخ الطباعة: ${now}</div></div>
  <div class="nm"><b>${esc(r.driver||'بدون سائق')}</b><span>${esc(r.line)} · ${esc(r.company)}</span></div>
  <div class="gr"><div><small>رقم اللوحة</small><b>${esc(r.plate)||'-'}</b></div><div><small>نوع السيارة</small><b>${esc(r.vtype)||'-'}</b></div><div><small>الموديل</small><b>${esc(r.model)||'-'}</b></div><div><small>التبعية</small><b>${esc(r.affil)||'-'}</b></div><div><small>خط السير</small><b>${esc(r.line)||'-'}</b></div><div><small>الشركة</small><b>${esc(r.company)||'-'}</b></div></div>
  <h3>التراخيص</h3><div class="lc2"><div><small>رخصة السيارة</small><b>${esc(r.car_exp)||'غير مسجل'}</b>${chip(a)}</div><div><small>رخصة السائق</small><b>${esc(r.drv_exp)||'غير مسجل'}</b>${chip(b)}</div></div>
