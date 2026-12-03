@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أسطول مكتب الثعلب</title>
+<link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-512.png"><title>أسطول مكتب الثعلب</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 :root{--navy:#0b2a5b;--navy2:#123d82;--red:#d71920;--bg:#eef2f8;--tx:#0f1f3a;--mu:#6b7a93;--ok:#0b7a3b;--okb:#dcf6e6;--bad:#c4121b;--badb:#fde3e3;--wn:#8a5a00;--wnb:#fff1c9;--line:#e3e8f1}
@@ -16,7 +16,7 @@ input:focus,select:focus{outline:2px solid #2563eb55;border-color:#2563eb}
 .b{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:20px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .g{background:var(--okb);color:var(--ok)}.r{background:var(--badb);color:var(--bad)}.y{background:var(--wnb);color:var(--wn)}.n{background:#e6ebf3;color:var(--mu)}
 header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;display:flex;align-items:center;gap:12px;padding:0 22px;height:66px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0b2a5b33}
-header .logo{background:var(--red);width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:0 3px 10px #0004}
+header .hl{height:36px;width:auto}@media(max-width:700px){header .hl{height:28px}}header .logo{background:#fff;width:58px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px #0004;padding:3px}header .logo img{height:100%;width:100%;object-fit:contain}
 header .ttl{line-height:1.15}header .ttl b{display:block;font-size:17px;white-space:nowrap}header .ttl small{opacity:.7;font-size:12px}
 nav{display:flex;gap:6px;flex:1;margin-right:18px}
 nav a{display:flex;align-items:center;gap:7px;padding:9px 16px;color:#cdd9ef;text-decoration:none;border-radius:12px;white-space:nowrap;cursor:pointer;font-weight:600;font-size:14.5px}
@@ -92,7 +92,7 @@ th{background:var(--navy);color:#fff;padding:11px 8px;font-size:12.5px;position:
 
 .sh{width:794px;background:#fff;color:#0f1f3a;padding:34px 38px;direction:rtl;font-family:Cairo,Tahoma,Arial,sans-serif}
 .sh .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #d71920;padding-bottom:12px;margin-bottom:16px}
-.sh .hd .lg{display:flex;gap:10px;align-items:center}.sh .hd .lo{background:#d71920;color:#fff;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.sh .hd .lg{display:flex;gap:10px;align-items:center}.sh .hd .lo{background:#fff;color:#fff;width:58px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
 .sh h1{font-size:25px;font-weight:800}.sh .sb{color:#6b7a93;font-size:12px}
 .sh .nm{background:#0b2a5b;color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:14px}.sh .nm b{font-size:22px;display:block}.sh .nm span{opacity:.8;font-size:13px}
 .sh .gr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}.sh .gr div{border:1px solid #dfe5ef;border-radius:10px;padding:8px 12px}.sh .gr small{display:block;color:#6b7a93;font-size:11px}.sh .gr b{font-size:14px}
@@ -129,11 +129,11 @@ async function boot(){try{me=await api('/api/me');await load()}catch(e){me=null}
 async function load(){data=await api('/api/fleet')}
 function render(){
  const app=$('#app');
- if(!me){app.innerHTML=`<div id="login"><div class="card"><div class="lg">E</div><h2 style="margin:4px 0 2px">أسطول مكتب الثعلب</h2><p style="color:var(--mu);margin-bottom:16px">السويدي إيجيتك · إدارة الحركة</p><div class="fl"><input id="u" placeholder="اسم المستخدم" autocomplete="username"></div><div class="fl"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div><button class="red" style="width:100%;margin-top:8px" id="lg">دخول</button><p id="le" style="color:var(--bad);margin-top:10px"></p></div></div>`;
+ if(!me){app.innerHTML=`<div id="login"><div class="card"><img src="/logo.png" alt="" style="width:150px;display:block;margin:0 auto 8px"><h2 style="margin:4px 0 2px">أسطول مكتب الثعلب</h2><p style="color:var(--mu);margin-bottom:16px">السويدي إيجيتك · إدارة الحركة</p><div class="fl"><input id="u" placeholder="اسم المستخدم" autocomplete="username"></div><div class="fl"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div><button class="red" style="width:100%;margin-top:8px" id="lg">دخول</button><p id="le" style="color:var(--bad);margin-top:10px"></p></div></div>`;
   const go=async()=>{try{me=await api('/api/login',{method:'POST',body:{username:$('#u').value,password:$('#p').value}});await load();render()}catch(e){$('#le').textContent=e.message}};
   $('#lg').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};return}
  const tabs=[['home','بحث','search'],['grid','السجل','grid'],['alerts','التنبيهات','bell'],['log','التعديلات','clock']];
- app.innerHTML=`<header><div class="logo">E</div><div class="ttl"><b>أسطول مكتب الثعلب</b><small>السويدي إيجيتك · الحركة</small></div><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${ic(t[2])}<span>${t[1]}</span></a>`).join('')}</nav><div class="hact"><a href="/api/export.xlsx"><button>${ic('down')}<span>تصدير Excel</span></button></a><button id="lo">${ic('out')}<span>خروج</span></button></div></header><main id="m"></main>`;
+ app.innerHTML=`<header><img class="hl" src="/logo-b-dark.png" alt="أسطول مكتب الثعلب"><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${ic(t[2])}<span>${t[1]}</span></a>`).join('')}</nav><div class="hact"><a href="/api/export.xlsx"><button>${ic('down')}<span>تصدير Excel</span></button></a><button id="lo">${ic('out')}<span>خروج</span></button></div></header><main id="m"></main>`;
  document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{view=a.dataset.v;render()});
  $('#lo').onclick=async()=>{await api('/api/logout',{method:'POST'});me=null;render()};
  ({home,grid,alerts,log})[view]();
@@ -220,7 +220,7 @@ async function buildSheet(r,docs){
  const imgs=docs.filter(d=>d.mime.startsWith('image'));const pdfs=docs.filter(d=>!d.mime.startsWith('image'));
  const kn=Object.fromEntries(KINDS);
  const chip=x=>`<span class="b ${x[0]}">${x[1]}</span>`;
- const html=`<div class="sh"><div class="hd"><div class="lg"><div class="lo">E</div><div><h1>ملف سائق وسيارة</h1><div class="sb">أسطول مكتب الثعلب · السويدي إيجيتك</div></div></div><div class="sb">تاريخ الطباعة: ${now}</div></div>
+ const html=`<div class="sh"><div class="hd"><div class="lg"><div class="lo"><img src="/logo-mark.png" style="width:100%;height:100%;object-fit:contain"></div><div><h1>ملف سائق وسيارة</h1><div class="sb">أسطول مكتب الثعلب · السويدي إيجيتك</div></div></div><div class="sb">تاريخ الطباعة: ${now}</div></div>
  <div class="nm"><b>${esc(r.driver||'بدون سائق')}</b><span>${esc(r.line)} · ${esc(r.company)}</span></div>
  <div class="gr"><div><small>رقم اللوحة</small><b>${esc(r.plate)||'-'}</b></div><div><small>نوع السيارة</small><b>${esc(r.vtype)||'-'}</b></div><div><small>الموديل</small><b>${esc(r.model)||'-'}</b></div><div><small>التبعية</small><b>${esc(r.affil)||'-'}</b></div><div><small>خط السير</small><b>${esc(r.line)||'-'}</b></div><div><small>الشركة</small><b>${esc(r.company)||'-'}</b></div></div>
  <h3>التراخيص</h3><div class="lc2"><div><small>رخصة السيارة</small><b>${esc(r.car_exp)||'غير مسجل'}</b>${chip(a)}</div><div><small>رخصة السائق</small><b>${esc(r.drv_exp)||'غير مسجل'}</b>${chip(b)}</div></div>
