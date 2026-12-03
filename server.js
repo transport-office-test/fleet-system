@@ -41,6 +41,7 @@ async function init() {
 }
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '4mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -52,17 +53,21 @@ function auth(req, res, next) {
 const admin = (req, res, next) => req.user.role === 'admin' ? next() : res.status(403).json({ error: 'غير مسموح' });
 
 app.post('/api/login', async (req, res) => {
-  const k = req.ip; const now = Date.now();
+  const now = Date.now();
+  const uname = String((req.body || {}).username || '').trim();
+  const rawpw = String((req.body || {}).password || '');
+  const pw = rawpw.trim();
+  const k = req.ip + '|' + uname.toLowerCase();
   tries[k] = (tries[k] || []).filter(t => now - t < 600000);
-  if (tries[k].length >= 10) return res.status(429).json({ error: 'محاولات كتير، استنى شوية' });
-  const { username, password } = req.body || {};
-  const r = await q('SELECT * FROM users WHERE username=$1', [String(username || '')]);
+  if (tries[k].length >= 12) return res.status(429).json({ error: 'محاولات كتير، استنى شوية' });
+  const ok = h => { try { return bcrypt.compareSync(rawpw, h) || (pw !== rawpw && bcrypt.compareSync(pw, h)); } catch (e) { return false; } };
+  const r = await q('SELECT * FROM users WHERE lower(username)=lower($1)', [uname]);
   const u = r.rows[0];
   if (!u) {
-    const pr = await q(`SELECT * FROM account_requests WHERE username=$1 AND status='pending'`, [String(username || '')]);
-    if (pr.rows[0] && bcrypt.compareSync(String(password || ''), pr.rows[0].hash)) return res.status(403).json({ error: 'طلب حسابك لسه تحت المراجعة عند المدير' });
+    const pr = await q(`SELECT * FROM account_requests WHERE lower(username)=lower($1) AND status='pending'`, [uname]);
+    if (pr.rows[0] && ok(pr.rows[0].hash)) return res.status(403).json({ error: 'طلب حسابك لسه تحت المراجعة عند المدير' });
   }
-  if (!u || !bcrypt.compareSync(String(password || ''), u.hash)) { tries[k].push(now); return res.status(401).json({ error: 'بيانات الدخول غلط' }); }
+  if (!u || !ok(u.hash)) { tries[k].push(now); return res.status(401).json({ error: 'بيانات الدخول غلط' }); }
   const t = jwt.sign({ u: u.username, role: u.role }, SECRET, { expiresIn: '12h' });
   res.setHeader('Set-Cookie', `t=${t}; HttpOnly; Path=/; SameSite=Strict; Max-Age=43200${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
   res.json({ username: u.username, role: u.role });
