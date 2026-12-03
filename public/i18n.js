@@ -29,6 +29,7 @@ const REGEX=[
  [/إعدادات الطباعة و ?PDF/g,'Print and PDF settings']
 ];
 const PH=[
+ ['تنزيل التطبيق','Install app'],['على الكمبيوتر: اضغط أيقونة التثبيت في شريط العنوان في كروم أو إيدج، أو من قائمة المتصفح اختار "تثبيت التطبيق"','On PC: click the install icon in the Chrome or Edge address bar, or choose "Install app" from the browser menu'],['من قائمة المتصفح (⋮) اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"','From the browser menu (⋮) choose "Install app" or "Add to Home screen"'],['على الآيفون: اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية"','On iPhone: tap the Share button, then "Add to Home Screen"'],
  ['المستندات كاملة','all documents complete'],
  ['تحديث','Refresh'],['تم التحديث','Updated'],['الوضع الداكن','Dark mode'],['الوضع الفاتح','Light mode'],['اللغة','Language'],['السيارة','Vehicle'],['السائق','Driver'],
  ['إعدادات الطباعة','Print settings'],['المستندات المكتملة','Complete documents'],
