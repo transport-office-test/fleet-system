@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-512.png"><title>أسطول مكتب الثعلب</title>
+<script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script><script src="/i18n.js"></script><link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-512.png"><title>أسطول مكتب الثعلب</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 :root{--navy:#0b2a5b;--navy2:#123d82;--red:#d71920;--bg:#eef2f8;--tx:#0f1f3a;--mu:#6b7a93;--ok:#0b7a3b;--okb:#dcf6e6;--bad:#c4121b;--badb:#fde3e3;--wn:#8a5a00;--wnb:#fff1c9;--line:#e3e8f1}
@@ -127,10 +127,52 @@ body:has(#login){background:linear-gradient(180deg,var(--navy) 0,var(--navy) 300
 #login .card{margin-top:70px;padding:34px 32px;border-radius:18px;border:0;border-top:4px solid var(--or);box-shadow:0 20px 50px #0b2a5b40}
 #login button{background:var(--or);width:100%;padding:13px}
 @media(max-width:760px){nav{border-top:1px solid var(--line)}nav a.on{background:var(--or2);color:var(--or);box-shadow:none}header{height:58px}}
+
+.ib{background:#f0f3f9;color:var(--navy);padding:9px 11px;font-weight:700;border-radius:10px}.ib:hover{background:#e4e9f2;filter:none}.hb span{margin-inline-start:2px}
+.bk{margin-bottom:12px}.bk svg{width:16px;height:16px}
+.spin svg{animation:sp .8s linear}@keyframes sp{to{transform:rotate(360deg)}}
+.ltools{position:fixed;top:14px;inset-inline-end:14px;display:flex;gap:8px;z-index:30}.ltools .ib{background:#ffffff26;color:#fff;backdrop-filter:blur(4px);min-width:40px;height:40px;font-size:14px}.ltools .ib:hover{background:#ffffff40}
+.hl{margin-inline-end:4px}header .ib svg{width:19px;height:19px}
+@media(max-width:760px){.hb span{display:none}header{gap:8px}.hact{gap:6px}.hact .ib{padding:8px 9px}.hact button{padding:8px 9px}}
+html[dir=ltr] .sbox svg{right:auto;left:16px}html[dir=ltr] .search{padding:17px 18px 17px 52px}
+html[dir=ltr] nav{margin-right:0;margin-left:18px}html[dir=ltr] .toast{right:auto;left:20px}
+html[dir=ltr] .col .it{border-right:0;border-left:5px solid var(--cc)}html[dir=ltr] .nb{left:auto;right:6px}
+html[dir=ltr] .bk svg,html[dir=ltr] .hb svg{transform:scaleX(-1)}
+html[dir=ltr] .sh{direction:ltr}html[dir=ltr] .sh h3{border-right:0;border-left:5px solid #d71920;padding-right:0;padding-left:8px}
+html[dir=ltr] .lgd i{margin-left:0;margin-right:6px}html[dir=ltr] .kp .card{text-align:left}
+html[dir=ltr] #login input[dir=ltr]{text-align:left}
+html[data-theme=dark]{color-scheme:dark;--navy:#2c5099;--navy2:#1d3f85;--bg:#0b1322;--tx:#e7edf8;--mu:#98a6c2;--line:#223253;--or2:#2b2218;--okb:#12382a;--ok:#5fd394;--badb:#3e1a1d;--bad:#ff8085;--wnb:#3b2f12;--wn:#f0bd5c}
+html[data-theme=dark] body{background:var(--bg)}
+html[data-theme=dark] header{background:#0f1a30;color:#e7edf8;border-bottom-color:var(--or);box-shadow:0 6px 20px #0006}
+html[data-theme=dark] nav a{color:#9fb0cf}html[data-theme=dark] nav a:hover{background:#1a2744;color:#fff}html[data-theme=dark] nav a.on{background:var(--or);color:#fff;box-shadow:0 4px 14px #f26a1b55}
+html[data-theme=dark] .ib,html[data-theme=dark] .hact button{background:#1a2744;color:#dbe5f7}html[data-theme=dark] .ib:hover,html[data-theme=dark] .hact button:hover{background:#243459}
+html[data-theme=dark] .card,html[data-theme=dark] .mc,html[data-theme=dark] .mb,html[data-theme=dark] .tl .ev,html[data-theme=dark] .col .it,html[data-theme=dark] .chip,html[data-theme=dark] .dw{background:#131d33;color:var(--tx);border-color:var(--line)}
+html[data-theme=dark] .chip.on{background:var(--or);color:#fff;border-color:var(--or)}
+html[data-theme=dark] button.sec{background:#1e2b49;color:#dbe5f7}html[data-theme=dark] .sg{background:#0e1830}html[data-theme=dark] .sg button{color:#cbd6ec}html[data-theme=dark] .sg button.on{background:var(--or);color:#fff}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#0e1830;color:var(--tx);border-color:#2a3b60}
+html[data-theme=dark] .search{background:#0e1830;color:#fff}
+html[data-theme=dark] .pg h2,html[data-theme=dark] .psr label,html[data-theme=dark] .lk{color:#f1f5fc}html[data-theme=dark] .kp b{color:#f1f5fc!important}
+html[data-theme=dark] th{background:#1a2744;color:#dbe5f7;border-bottom-color:var(--or)}html[data-theme=dark] td{border-bottom-color:#1f2d4d}html[data-theme=dark] tbody tr:nth-child(even) td{background:#111b30}html[data-theme=dark] tr.row:hover td{background:#2b2218}
+html[data-theme=dark] .res .it,html[data-theme=dark] .ar,html[data-theme=dark] .tr2{border-bottom-color:#1f2d4d}html[data-theme=dark] .res .it:hover,html[data-theme=dark] .ar:hover,html[data-theme=dark] .tr2:hover{background:#1c2744}
+html[data-theme=dark] .col{background:#0f192e}html[data-theme=dark] .dc{background:#0f192e}html[data-theme=dark] .dc .th{background:#1a2744}html[data-theme=dark] .psp{background:#0f192e}html[data-theme=dark] .pv{background:#e7edf8}
+html[data-theme=dark] .seg,html[data-theme=dark] .pb{background:#223253}html[data-theme=dark] .tr2 .dy{background:#1a2744;color:#dbe5f7}
+html[data-theme=dark] .b.n{background:#1e2b49;color:#9fb0cf}html[data-theme=dark] .g{background:var(--okb);color:var(--ok)}html[data-theme=dark] .r{background:var(--badb);color:var(--bad)}html[data-theme=dark] .y{background:var(--wnb);color:var(--wn)}
+html[data-theme=dark] .ov{background:#02060fbb}
+@media(max-width:760px){html[data-theme=dark] nav{background:#0f1a30;border-top-color:var(--line)}html[data-theme=dark] nav a{color:#7f90b3}html[data-theme=dark] nav a.on{background:#2b2218;color:var(--or);box-shadow:none}}
+html[data-theme=dark] #login{--tx:#0f1f3a;--mu:#6b7a93;--navy:#0b2a5b}html[data-theme=dark] #login .card{background:#fff;color:#0f1f3a}html[data-theme=dark] #login input{background:#fff;color:#0f1f3a;border-color:#cdd5e3}html[data-theme=dark] #login .lk{color:#0b2a5b}html[data-theme=dark] .okbox{background:#dcf6e6;color:#0b7a3b}
+html[data-theme=dark] body:has(#login){background:radial-gradient(circle at 50% 0,#17489c 0,#0a2351 55%,#06142e 100%) fixed no-repeat}
 </style></head><body>
 <div id="app"></div><div id="sheet" style="position:fixed;left:-9999px;top:0"></div>
 <script>
 const $=s=>document.querySelector(s);
+const LOC=()=>I18N.lang==='en'?'en-GB':'ar-EG';
+let hist=[];
+const theme=()=>document.documentElement.dataset.theme;
+function setTheme(t){localStorage.setItem('theme',t);document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0f1a30':'#ffffff';render()}
+function setLang(l){I18N.set(l);document.title=l==='en'?'Al Thalab Fox Fleet':'أسطول مكتب الثعلب';document.querySelectorAll('.ov').forEach(o=>o.remove());render();I18N.apply(document.body)}
+async function refresh(){const b=document.getElementById('rf');if(b)b.classList.add('spin');try{await load();me&&render();toast('تم التحديث')}catch(e){toast(e.message)}}
+function ltools(){return `<button class="ib" id="tl" title="${I18N.lang==='en'?'Language':'اللغة'}">${I18N.lang==='en'?'ع':'EN'}</button><button class="ib" id="tt" title="${theme()==='dark'?'الوضع الفاتح':'الوضع الداكن'}">${ic(theme()==='dark'?'sun':'moon')}</button>`}
+function bindTools(){const l=$('#tl'),t=$('#tt');if(l)l.onclick=()=>setLang(I18N.lang==='en'?'ar':'en');if(t)t.onclick=()=>setTheme(theme()==='dark'?'light':'dark')}
 const KINDS=[['car_license','رخصة السيارة'],['driver_license','رخصة السائق'],['drug_test','تحليل مخدرات'],['medical','باطنة ونظر'],['police_record','فيش'],['safe_driving','قيادة آمنة'],['other','أخرى']];
 const DOCN=['رخصة السيارة','رخصة السائق','تحليل مخدرات','باطنة ونظر','فيش','قيادة آمنة'];
 const DOCK=['car_license','driver_license','drug_test','medical','police_record','safe_driving'];
@@ -146,11 +188,12 @@ const isAdmin=()=>me&&me.role==='admin';
 const stats=()=>{let ce=0,cs=0,de=0,ds=0,full=0,tot=0;data.forEach(r=>{const a=days(r.car_exp),b=days(r.drv_exp);if(a!==null){a<0?ce++:a<=90&&cs++}if(b!==null){b<0?de++:b<=90&&ds++}r.docs.forEach(x=>{tot++;x&&full++})});return{ce,cs,de,ds,full,tot}};
 
 
-const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',car:'<path d="M5 16V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1"/><circle cx="16.5" cy="19" r="1"/>',alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',down:'<path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',up:'<path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',check:'<path d="m5 12 5 5 9-10"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',car:'<path d="M5 16V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1"/><circle cx="16.5" cy="19" r="1"/>',alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',down:'<path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',up:'<path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',refresh:'<path d="M20 11a8 8 0 0 0-14.5-3M4 5v4h4M4 13a8 8 0 0 0 14.5 3M20 19v-4h-4"/>',back:'<path d="M9 5l7 7-7 7"/>',check:'<path d="m5 12 5 5 9-10"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]||''}</svg>`;
 const ini=n=>String(n||'?').trim().charAt(0)||'?';
+const _render0=render;render=function(){_render0();if(!me){document.getElementById('app').insertAdjacentHTML('beforeend','<div class="ltools">'+ltools()+'</div>');bindTools();I18N.apply(document.body)}};
 async function boot(){try{me=await api('/api/me');await load()}catch(e){me=null}render()}
-async function load(){data=await api('/api/fleet');if(me&&me.role==='admin'){try{const r=await api('/api/requests');pend=r.requests;ulist=r.users}catch(e){}}}
+async function load(){data=await api('/api/fleet');if(me&&me.role==='admin'){try{const r=await api('/api/requests');pend=r.requests;ulist=r.users}catch(e){}}I18N.setData(data,ulist)}
 function render(){
  const app=$('#app');
  if(!me){const lgo='<img src="/logo.png" alt="" style="width:150px;display:block;margin:0 auto 8px"><h2 style="margin:4px 0 2px">أسطول مكتب الثعلب</h2><p style="color:var(--mu);margin-bottom:16px">إدارة الحركة</p>';
@@ -162,14 +205,15 @@ function render(){
   const go=async()=>{try{me=await api('/api/login',{method:'POST',body:{username:$('#u').value,password:$('#p').value}});await load();render()}catch(e){$('#le').textContent=e.message}};
   $('#lg').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};return}
  const tabs=[['home','بحث','search'],['grid','السجل','grid'],['alerts','التنبيهات','bell'],['log','التعديلات','clock']];if(me.role==='admin')tabs.push(['acc','الحسابات','user']);
- app.innerHTML=`<header><img class="hl" src="/logo-b-light.png" alt="أسطول مكتب الثعلب"><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='acc'&&pend.length?`<em class="nb">${pend.length}</em>`:''}</a>`).join('')}</nav><div class="hact"><a href="/api/export.xlsx"><button>${ic('down')}<span>تصدير Excel</span></button></a><button id="lo">${ic('out')}<span>خروج</span></button></div></header><main id="m"></main>`;
- document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{view=a.dataset.v;render()});
+ app.innerHTML=`<header>${hist.length?`<button class="ib hb" id="hbk" title="رجوع">${ic('back')}<span>رجوع</span></button>`:''}<img class="hl" src="${theme()==='dark'?'/logo-b-dark.png':'/logo-b-light.png'}" alt="أسطول مكتب الثعلب"><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='acc'&&pend.length?`<em class="nb">${pend.length}</em>`:''}</a>`).join('')}</nav><div class="hact"><button class="ib" id="rf" title="تحديث">${ic('refresh')}</button>${ltools()}<a href="/api/export.xlsx"><button>${ic('down')}<span>تصدير Excel</span></button></a><button id="lo">${ic('out')}<span>خروج</span></button></div></header><main id="m"></main>`;
+ document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{if(view!==a.dataset.v){hist.push(view);if(hist.length>12)hist.shift();view=a.dataset.v}render()});
+ bindTools();$('#rf').onclick=refresh;const hk=$('#hbk');if(hk)hk.onclick=()=>{view=hist.pop()||'home';render()};
  $('#lo').onclick=async()=>{await api('/api/logout',{method:'POST'});me=null;render()};
  ({home,grid,alerts,log,acc})[view]();
 }
 
 function acc(){
- const fd=t=>t?new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'long'}):'';
+ const fd=t=>t?new Date(t).toLocaleDateString(LOC(),{day:'numeric',month:'long'}):'';
  $('#m').innerHTML=`<div class="pg"><div><h2>الحسابات</h2><small>طلبات الحساب الجديدة والمستخدمين الحاليين</small></div></div><div class="card" style="margin-bottom:18px"><h3 style="margin-bottom:8px">طلبات في الانتظار (${pend.length})</h3>${pend.map(r=>`<div class="ar acr" style="cursor:default"><div class="av">${esc(ini(r.name))}</div><div class="mn"><b>${esc(r.name)}</b><small>${esc(r.username)}${r.job?' · '+esc(r.job):''}${r.phone?' · '+esc(r.phone):''}</small></div><span class="dt">${fd(r.created_at)}</span><div style="display:flex;gap:6px"><button class="sm" data-ap="${r.id}">${ic('check')}موافقة</button><button class="sm sec" data-rj="${r.id}">رفض</button></div></div>`).join('')||'<p style="padding:14px;color:var(--mu)">مفيش طلبات جديدة</p>'}</div><div class="card"><h3 style="margin-bottom:8px">المستخدمين (${ulist.length})</h3>${ulist.map(u=>`<div class="ar acr" style="cursor:default"><div class="av">${esc(ini(u.name||u.username))}</div><div class="mn"><b>${esc(u.name||u.username)}</b><small>${esc(u.username)}</small></div><span class="b ${u.role==='admin'?'y':'n'}">${u.role==='admin'?'مدير':'مشاهدة فقط'}</span>${u.role==='admin'?'':`<button class="sm sec" data-rm="${u.id}">حذف</button>`}</div>`).join('')}</div>`;
  const act=async(u,m)=>{try{await api(u,{method:m});await load();render()}catch(e){alert(e.message)}};
  document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>act('/api/requests/'+b.dataset.ap+'/approve','POST'));
@@ -203,7 +247,7 @@ function alerts(){
   const f=it.filter(x=>(alertF==='all'||(alertF==='r'&&x.d<0)||(alertF==='o'&&x.d>=0&&x.d<=30)||(alertF==='b'&&x.d>30))&&(alertT==='all'||x.t===alertT));
   body=aSummary(it)+`<div class="bar">${[['all','الكل'],['r','منتهية'],['o','أقل من 30'],['b','31 إلى 90']].map(c=>`<span class="chip ${alertF===c[0]?'on':''}" data-af="${c[0]}">${c[1]}</span>`).join('')}<span style="width:8px"></span>${[['all','سيارات وسائقين'],['car','سيارات'],['drv','سائقين']].map(c=>`<span class="chip ${alertT===c[0]?'on':''}" data-at="${c[0]}">${c[1]}</span>`).join('')}</div><div class="card" style="padding:6px">${f.map(x=>{const L=lvl(x.d);return`<div class="ar" data-id="${x.r.id}" style="--cc:${L[1]}"><div class="dot"></div><div class="mn"><b>${esc(x.w||'-')}</b><small>${x.n} · ${esc(x.r.line)}</small></div><div class="dt">${esc(x.date)}</div><div class="dd" style="background:${L[2]};color:${L[1]}"><b>${Math.abs(x.d)}</b><small>${x.d<0?'يوم تأخير':'يوم متبقي'}</small></div></div>`}).join('')||'<p style="padding:16px;color:var(--mu)">لا يوجد</p>'}</div>`;
  }else if(alertV==='B'){
-  const exp=it.filter(x=>x.d<0);const up=it.filter(x=>x.d>=0);const g={};up.forEach(x=>{const d=new Date(x.date+'T00:00:00');const k=d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});(g[k]=g[k]||[]).push(x)});
+  const exp=it.filter(x=>x.d<0);const up=it.filter(x=>x.d>=0);const g={};up.forEach(x=>{const d=new Date(x.date+'T00:00:00');const k=d.toLocaleDateString(LOC(),{month:'long',year:'numeric'});(g[k]=g[k]||[]).push(x)});
   const row=x=>{const L=lvl(x.d);return`<div class="tr2" data-id="${x.r.id}"><div class="dy"><b>${new Date(x.date+'T00:00:00').getDate()}</b></div><div class="mn"><b>${esc(x.w||'-')}</b><small>${x.n} · ${esc(x.r.line)}</small></div><span class="b" style="background:${L[2]};color:${L[1]}">${x.d<0?'متأخر '+(-x.d):'بعد '+x.d} يوم</span></div>`};
   body=aSummary(it)+(exp.length?`<div class="mh" style="--cc:#c4121b"><span>منتهية بالفعل</span><b>${exp.length}</b></div><div class="mb">${exp.map(row).join('')}</div>`:'')+Object.keys(g).map(k=>`<div class="mh" style="--cc:${g[k][0].d<=30?'#d98200':'#2563eb'}"><span>${k}</span><b>${g[k].length}</b></div><div class="mb">${g[k].map(row).join('')}</div>`).join('');
  }else{
@@ -218,11 +262,11 @@ function alerts(){
  document.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>profile(+e.dataset.id))}
 async function log(){
  const l=await api('/api/audit');const A={add:['إضافة','plus','#dcf6e6','#0b7a3b'],edit:['تعديل','edit','#e3edff','#1d4ed8'],delete:['حذف','trash','#fde3e3','#c4121b'],'doc+':['رفع وثيقة','up','#fff1c9','#a86a00'],'doc-':['حذف وثيقة','trash','#fde3e3','#c4121b']};
- let last='',h='';l.forEach(a=>{const o=JSON.parse(a.after||a.before||'{}');const d=new Date(a.ts);const dk=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});if(dk!==last){h+=`<div class="day">${dk}</div>`;last=dk}const m=A[a.action]||[a.action,'edit','#e6ebf3','#6b7a93'];
-  h+=`<div class="ev"><div class="ei" style="background:${m[2]};color:${m[3]}">${ic(m[1])}</div><div class="tx"><b>${m[0]}: ${esc(o.driver||o.plate||o.kind||a.fleet_id)}</b><small>${esc(a.username)}${o.line?' · '+esc(o.line):''}</small></div><span class="tm">${d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</span>${isAdmin()&&!a.undone&&['add','edit','delete'].includes(a.action)?`<button class="sec sm" data-u="${a.id}">${ic('undo')} تراجع</button>`:a.undone?'<span class="b n">تم التراجع</span>':''}</div>`});
+ let last='',h='';l.forEach(a=>{const o=JSON.parse(a.after||a.before||'{}');const d=new Date(a.ts);const dk=d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});if(dk!==last){h+=`<div class="day">${dk}</div>`;last=dk}const m=A[a.action]||[a.action,'edit','#e6ebf3','#6b7a93'];
+  h+=`<div class="ev"><div class="ei" style="background:${m[2]};color:${m[3]}">${ic(m[1])}</div><div class="tx"><b>${m[0]}: ${esc(o.driver||o.plate||o.kind||a.fleet_id)}</b><small>${esc(a.username)}${o.line?' · '+esc(o.line):''}</small></div><span class="tm">${d.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}</span>${isAdmin()&&!a.undone&&['add','edit','delete'].includes(a.action)?`<button class="sec sm" data-u="${a.id}">${ic('undo')} تراجع</button>`:a.undone?'<span class="b n">تم التراجع</span>':''}</div>`});
  $('#m').innerHTML=`<div class="pg"><div><h2>سجل التعديلات</h2><small>كل تعديل بيتسجل باسم اللي عمله، وتقدر تتراجع عنه</small></div></div><div class="tl">${h||'<div class="card" style="color:var(--mu)">لسه مفيش تعديلات</div>'}</div>`;
  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{await api('/api/undo/'+b.dataset.u,{method:'POST'});await load();toast('تم التراجع');log()}catch(e){toast(e.message)}})}
-function overlay(html){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dw">${html}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
+function overlay(html){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dw"><button class="sec sm bk" type="button">${ic('back')} رجوع</button>${html}</div>`;o.querySelector('.bk').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
 
 const PAPER={A4:[210,297],A5:[148,210],A3:[297,420]};
 const PSD={size:'A4',cw:210,ch:297,ori:'auto',mar:0,q:'n',fit:'multi'};
@@ -254,7 +298,7 @@ function printSettings(onGo){
  o.querySelector('#gp').onclick=()=>{o.remove();onGo('print')};o.querySelector('#gd').onclick=()=>{o.remove();onGo('pdf')};
  paint();return o}
 async function buildSheet(r,docs){
- const a=st(r.car_exp),b=st(r.drv_exp);const now=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+ const a=st(r.car_exp),b=st(r.drv_exp);const now=new Date().toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'});
  const imgs=docs.filter(d=>d.mime.startsWith('image'));const pdfs=docs.filter(d=>!d.mime.startsWith('image'));
  const kn=Object.fromEntries(KINDS);
  const chip=x=>`<span class="b ${x[0]}">${x[1]}</span>`;
@@ -267,7 +311,7 @@ async function buildSheet(r,docs){
  ${imgs.length?`<h3>صور المستندات</h3><div class="im">${imgs.map(d=>`<div><img src="/api/docs/${d.id}"><small>${esc(kn[d.kind]||d.kind)}</small></div>`).join('')}</div>`:''}
  ${pdfs.length?`<p style="font-size:12px;color:#6b7a93;margin-top:8px">ملفات PDF مرفقة في النظام: ${pdfs.map(d=>esc(kn[d.kind]||d.kind)).join('، ')}</p>`:''}
  <div class="ft"><span>طُبع من أسطول مكتب الثعلب</span><span>${esc(r.driver||'')} · ${esc(r.plate||'')}</span></div></div>`;
- const el=$('#sheet');el.innerHTML=html;
+ const el=$('#sheet');el.innerHTML=html;I18N.apply(el);
  await Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
  return el;
 }
