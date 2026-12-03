@@ -170,9 +170,9 @@ app.get('/api/export.xlsx', auth, async (req, res) => {
   const head = ['م', 'خط السير', 'التبعية', 'نوع السيارة', 'الموديل', 'رقم اللوحة', 'انتهاء رخصة السيارة', 'اسم السائق', 'الشركة', 'انتهاء رخصة السائق', 'رخصة سيارة', 'رخصة سائق', 'تحليل مخدرات', 'باطنة ونظر', 'فيش', 'قيادة آمنة'];
   const rows = r.rows.map((x, i) => [i + 1, x.line, x.affil, x.vtype, x.model, x.plate, x.car_exp, x.driver, x.company, x.drv_exp, ...docsOf(x).map(v => v ? 'a' : 'r')]);
   const ws = XLSX.utils.aoa_to_sheet([head, ...rows]); ws['!views'] = [{ rightToLeft: true }];
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Fleet');
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'أسطول مكتب الثعلب');
   res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  res.setHeader('Content-Disposition', 'attachment; filename="fleet.xlsx"');
+  res.setHeader('Content-Disposition', "attachment; filename=fleet.xlsx; filename*=UTF-8''" + encodeURIComponent('أسطول مكتب الثعلب.xlsx'));
   res.send(XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }));
 });
 app.get('/healthz', (req, res) => res.send('ok'));

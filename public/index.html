@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إدارة الأسطول - السويدي إيجيتك</title>
+<title>أسطول مكتب الثعلب</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 :root{--navy:#0b2a5b;--navy2:#123d82;--red:#d71920;--bg:#eef2f8;--tx:#0f1f3a;--mu:#6b7a93;--ok:#0b7a3b;--okb:#dcf6e6;--bad:#c4121b;--badb:#fde3e3;--wn:#8a5a00;--wnb:#fff1c9;--line:#e3e8f1}
@@ -122,11 +122,11 @@ async function boot(){try{me=await api('/api/me');await load()}catch(e){me=null}
 async function load(){data=await api('/api/fleet')}
 function render(){
  const app=$('#app');
- if(!me){app.innerHTML=`<div id="login"><div class="card"><div class="lg">E</div><h2 style="margin:4px 0 2px">إدارة الأسطول</h2><p style="color:var(--mu);margin-bottom:16px">السويدي إيجيتك · إدارة الحركة</p><div class="fl"><input id="u" placeholder="اسم المستخدم" autocomplete="username"></div><div class="fl"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div><button class="red" style="width:100%;margin-top:8px" id="lg">دخول</button><p id="le" style="color:var(--bad);margin-top:10px"></p></div></div>`;
+ if(!me){app.innerHTML=`<div id="login"><div class="card"><div class="lg">E</div><h2 style="margin:4px 0 2px">أسطول مكتب الثعلب</h2><p style="color:var(--mu);margin-bottom:16px">السويدي إيجيتك · إدارة الحركة</p><div class="fl"><input id="u" placeholder="اسم المستخدم" autocomplete="username"></div><div class="fl"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div><button class="red" style="width:100%;margin-top:8px" id="lg">دخول</button><p id="le" style="color:var(--bad);margin-top:10px"></p></div></div>`;
   const go=async()=>{try{me=await api('/api/login',{method:'POST',body:{username:$('#u').value,password:$('#p').value}});await load();render()}catch(e){$('#le').textContent=e.message}};
   $('#lg').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};return}
  const tabs=[['home','بحث','search'],['grid','السجل','grid'],['alerts','التنبيهات','bell'],['log','التعديلات','clock']];
- app.innerHTML=`<header><div class="logo">E</div><div class="ttl"><b>إدارة الأسطول</b><small>السويدي إيجيتك · الحركة</small></div><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${ic(t[2])}<span>${t[1]}</span></a>`).join('')}</nav><div class="hact"><a href="/api/export.xlsx"><button>${ic('down')}<span>تصدير Excel</span></button></a><button id="lo">${ic('out')}<span>خروج</span></button></div></header><main id="m"></main>`;
+ app.innerHTML=`<header><div class="logo">E</div><div class="ttl"><b>أسطول مكتب الثعلب</b><small>السويدي إيجيتك · الحركة</small></div><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${ic(t[2])}<span>${t[1]}</span></a>`).join('')}</nav><div class="hact"><a href="/api/export.xlsx"><button>${ic('down')}<span>تصدير Excel</span></button></a><button id="lo">${ic('out')}<span>خروج</span></button></div></header><main id="m"></main>`;
  document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{view=a.dataset.v;render()});
  $('#lo').onclick=async()=>{await api('/api/logout',{method:'POST'});me=null;render()};
  ({home,grid,alerts,log})[view]();
@@ -187,7 +187,7 @@ async function buildSheet(r,docs){
  const imgs=docs.filter(d=>d.mime.startsWith('image'));const pdfs=docs.filter(d=>!d.mime.startsWith('image'));
  const kn=Object.fromEntries(KINDS);
  const chip=x=>`<span class="b ${x[0]}">${x[1]}</span>`;
- const html=`<div class="sh"><div class="hd"><div class="lg"><div class="lo">E</div><div><h1>ملف سائق وسيارة</h1><div class="sb">السويدي إيجيتك · إدارة الحركة</div></div></div><div class="sb">تاريخ الطباعة: ${now}</div></div>
+ const html=`<div class="sh"><div class="hd"><div class="lg"><div class="lo">E</div><div><h1>ملف سائق وسيارة</h1><div class="sb">أسطول مكتب الثعلب · السويدي إيجيتك</div></div></div><div class="sb">تاريخ الطباعة: ${now}</div></div>
  <div class="nm"><b>${esc(r.driver||'بدون سائق')}</b><span>${esc(r.line)} · ${esc(r.company)}</span></div>
  <div class="gr"><div><small>رقم اللوحة</small><b>${esc(r.plate)||'-'}</b></div><div><small>نوع السيارة</small><b>${esc(r.vtype)||'-'}</b></div><div><small>الموديل</small><b>${esc(r.model)||'-'}</b></div><div><small>التبعية</small><b>${esc(r.affil)||'-'}</b></div><div><small>خط السير</small><b>${esc(r.line)||'-'}</b></div><div><small>الشركة</small><b>${esc(r.company)||'-'}</b></div></div>
  <h3>التراخيص</h3><div class="lc2"><div><small>رخصة السيارة</small><b>${esc(r.car_exp)||'غير مسجل'}</b>${chip(a)}</div><div><small>رخصة السائق</small><b>${esc(r.drv_exp)||'غير مسجل'}</b>${chip(b)}</div></div>
@@ -195,7 +195,7 @@ async function buildSheet(r,docs){
  ${r.notes?`<h3>ملاحظات</h3><div style="border:1px solid #dfe5ef;border-radius:10px;padding:8px 12px;font-size:13px">${esc(r.notes)}</div>`:''}
  ${imgs.length?`<h3>صور المستندات</h3><div class="im">${imgs.map(d=>`<div><img src="/api/docs/${d.id}"><small>${esc(kn[d.kind]||d.kind)}</small></div>`).join('')}</div>`:''}
  ${pdfs.length?`<p style="font-size:12px;color:#6b7a93;margin-top:8px">ملفات PDF مرفقة في النظام: ${pdfs.map(d=>esc(kn[d.kind]||d.kind)).join('، ')}</p>`:''}
- <div class="ft"><span>طُبع من نظام إدارة الأسطول</span><span>${esc(r.driver||'')} · ${esc(r.plate||'')}</span></div></div>`;
+ <div class="ft"><span>طُبع من أسطول مكتب الثعلب</span><span>${esc(r.driver||'')} · ${esc(r.plate||'')}</span></div></div>`;
  const el=$('#sheet');el.innerHTML=html;
  await Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
  return el;
