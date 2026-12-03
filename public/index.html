@@ -3,39 +3,86 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إدارة الأسطول - السويدي إيجيتك</title>
 <style>
-:root{--navy:#0b2a5b;--red:#d71920;--bg:#f4f6fa;--tx:#10203a;--mu:#6b7a93;--ok:#0b7a3b;--okb:#d9f5e3;--bad:#c4121b;--badb:#fde0e0;--wn:#8a6200;--wnb:#fff0c2}
-*{box-sizing:border-box;margin:0;font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root{--navy:#0b2a5b;--navy2:#123d82;--red:#d71920;--bg:#eef2f8;--tx:#0f1f3a;--mu:#6b7a93;--ok:#0b7a3b;--okb:#dcf6e6;--bad:#c4121b;--badb:#fde3e3;--wn:#8a5a00;--wnb:#fff1c9;--line:#e3e8f1}
+*{box-sizing:border-box;margin:0;font-family:Cairo,"Noto Sans Arabic",Tahoma,Arial,sans-serif}
 body{background:var(--bg);color:var(--tx);font-size:15px}
-button{cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700;background:var(--navy);color:#fff}
-button.sec{background:#e5e9f1;color:var(--tx)}button.red{background:var(--red)}button.sm{padding:5px 12px;font-size:13px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #cdd5e3;border-radius:10px;font-size:15px;background:#fff}
-input:focus,select:focus{outline:2px solid #2563eb}
-.b{display:inline-block;padding:3px 12px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
-.g{background:var(--okb);color:var(--ok)}.r{background:var(--badb);color:var(--bad)}.y{background:var(--wnb);color:var(--wn)}.n{background:#e5e9f1;color:var(--mu)}
-header{background:#fff;border-bottom:1px solid #e1e6ef;display:flex;align-items:center;gap:6px;padding:0 20px;height:62px;position:sticky;top:0;z-index:5}
-header .logo{background:var(--red);color:#fff;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;margin-left:8px}
-header b{margin-left:18px;font-size:17px;white-space:nowrap}
-nav{display:flex;gap:2px;flex:1;overflow-x:auto}nav a{padding:21px 14px 18px;color:var(--mu);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}nav a.on{color:var(--red);border-color:var(--red);font-weight:700}
-main{padding:22px;max-width:1500px;margin:auto}
-.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px #0001}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
-.kp .card{border-top:4px solid var(--red)}.kp small{color:var(--mu)}.kp b{display:block;font-size:34px}
-.search{display:block;font-size:22px;padding:18px 22px;border:2px solid #2563eb;border-radius:18px;box-shadow:0 0 0 5px #2563eb22}
-.res .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-bottom:1px solid #eef1f6;cursor:pointer;border-radius:10px}.res .it:hover{background:#f1f5fb}
-.tbw{overflow:auto;max-height:calc(100vh - 230px)}table{border-collapse:collapse;width:100%}
-th{background:var(--navy);color:#fff;padding:9px 6px;font-size:12.5px;position:sticky;top:0;white-space:nowrap}td{padding:8px 6px;border-bottom:1px solid #e9edf4;font-size:13.5px;text-align:center}tr.row{cursor:pointer}tr.row:hover td{background:#eef4ff}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.chip{padding:7px 16px;border-radius:9px;background:#e9edf4;cursor:pointer;font-size:14px}.chip.on{background:#111827;color:#fff}
-.ov{position:fixed;inset:0;background:#0007;z-index:20;display:flex;justify-content:flex-start}
-.dw{background:#fff;width:min(520px,100%);height:100%;overflow:auto;padding:22px}
-.fl{margin:10px 0}.fl label{display:block;color:var(--mu);font-size:13px;margin-bottom:3px}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 18px;font-size:15px;font-weight:700;background:var(--navy);color:#fff;display:inline-flex;align-items:center;gap:6px;justify-content:center;transition:.15s}
+button:hover{filter:brightness(1.12)}
+button.sec{background:#e6ebf3;color:var(--tx)}button.red{background:linear-gradient(135deg,#e5252c,#b8121a)}button.sm{padding:6px 13px;font-size:13px;border-radius:10px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cdd5e3;border-radius:12px;font-size:15px;background:#fff}
+input:focus,select:focus{outline:2px solid #2563eb55;border-color:#2563eb}
+.b{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:20px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.g{background:var(--okb);color:var(--ok)}.r{background:var(--badb);color:var(--bad)}.y{background:var(--wnb);color:var(--wn)}.n{background:#e6ebf3;color:var(--mu)}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;display:flex;align-items:center;gap:12px;padding:0 22px;height:66px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0b2a5b33}
+header .logo{background:var(--red);width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:0 3px 10px #0004}
+header .ttl{line-height:1.15}header .ttl b{display:block;font-size:17px;white-space:nowrap}header .ttl small{opacity:.7;font-size:12px}
+nav{display:flex;gap:6px;flex:1;margin-right:18px}
+nav a{display:flex;align-items:center;gap:7px;padding:9px 16px;color:#cdd9ef;text-decoration:none;border-radius:12px;white-space:nowrap;cursor:pointer;font-weight:600;font-size:14.5px}
+nav a:hover{background:#ffffff14}nav a.on{background:#fff;color:var(--navy)}
+.hact{display:flex;gap:8px}.hact button{background:#ffffff1f;color:#fff;padding:9px 13px}.hact a{text-decoration:none}
+main{padding:24px;max-width:1500px;margin:auto}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 2px 14px #0b2a5b14}
+.pg{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px;gap:10px;flex-wrap:wrap}.pg h2{font-size:24px;font-weight:800}.pg small{color:var(--mu)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px}
+.kp .card{display:flex;gap:14px;align-items:center;padding:16px 18px;position:relative;overflow:hidden}
+.kp .ico{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none}.kp .ico svg{width:26px;height:26px}
+.kp small{color:var(--mu);display:block;font-size:13px}.kp b{display:block;font-size:30px;line-height:1.1;font-weight:800}.kp .sub{font-size:12px;color:var(--mu)}
+.hero{background:linear-gradient(135deg,var(--navy),#1c58b8);border-radius:22px;padding:26px;color:#fff;margin-bottom:20px;box-shadow:0 10px 30px #0b2a5b40}
+.hero h2{font-size:22px;font-weight:800;margin-bottom:4px}.hero p{opacity:.8;margin-bottom:14px;font-size:14px}
+.sbox{position:relative}.sbox svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--mu);width:24px;height:24px}
+.search{display:block;font-size:19px;padding:17px 52px 17px 18px;border:0;border-radius:16px;box-shadow:0 6px 20px #0003}
+.res .it{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 10px;border-bottom:1px solid #eef1f6;cursor:pointer;border-radius:14px}.res .it:hover{background:#f0f5fd}
+.av{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--navy),#2a6bd1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.res .who{display:flex;gap:12px;align-items:center;min-width:0}.res .who b{display:block}.res .who small{color:var(--mu)}.res .bd{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tbw{overflow:auto;max-height:calc(100vh - 250px);padding:0}table{border-collapse:separate;border-spacing:0;width:100%}
+th{background:var(--navy);color:#fff;padding:11px 8px;font-size:12.5px;position:sticky;top:0;white-space:nowrap;font-weight:700}td{padding:9px 8px;border-bottom:1px solid #edf0f6;font-size:13.5px;text-align:center}tbody tr:nth-child(even) td{background:#f8fafd}tr.row{cursor:pointer}tr.row:hover td{background:#e8f0ff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.chip{padding:8px 16px;border-radius:30px;background:#fff;cursor:pointer;font-size:14px;font-weight:700;color:var(--mu);box-shadow:0 1px 5px #0b2a5b14}.chip.on{background:var(--navy);color:#fff}
+.mcards{display:none}
+.mc{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px #0b2a5b14;cursor:pointer}.mc .t{display:flex;gap:10px;align-items:center;margin-bottom:10px}.mc .t b{display:block}.mc .t small{color:var(--mu)}.mc .rw{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center;font-size:12.5px;color:var(--mu)}
+.ov{position:fixed;inset:0;background:#0b1a3a99;backdrop-filter:blur(3px);z-index:20;display:flex;justify-content:flex-start}
+.dw{background:#fff;width:min(540px,100%);height:100%;overflow:auto;padding:22px}
+.fl{margin:10px 0}.fl label{display:block;color:var(--mu);font-size:13px;margin-bottom:4px;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.dc{background:#f4f6fa;border-radius:12px;padding:10px;text-align:center}
-.dc .th{height:110px;border-radius:8px;background:#dde3ee;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px;cursor:pointer;color:var(--mu)}.dc .th img{width:100%;height:100%;object-fit:cover}
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.col{background:#e9edf4;border-radius:16px;padding:10px}.col h3{color:#fff;padding:9px 12px;border-radius:10px;margin-bottom:8px;font-size:15px}.col .it{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:13.5px;cursor:pointer}.col .it small{display:block;color:var(--mu)}
-#login{max-width:380px;margin:12vh auto;text-align:center}#login .card{padding:30px}
-.toast{position:fixed;bottom:20px;right:20px;background:#111827;color:#fff;padding:12px 20px;border-radius:12px;z-index:50}
-@media(max-width:700px){main{padding:12px}.two{grid-template-columns:1fr}header b{display:none}}
-@media print{header,.bar,button{display:none}}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.dc{background:#f4f7fb;border-radius:14px;padding:10px;text-align:center}
+.dc .th{height:110px;border-radius:10px;background:#dde5f1;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px;cursor:pointer;color:var(--mu)}.dc .th img{width:100%;height:100%;object-fit:cover}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+.col{background:#e4eaf4;border-radius:20px;padding:12px}
+.col h3{color:#fff;padding:12px 14px;border-radius:14px;margin-bottom:10px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.col h3 span{background:#ffffff33;border-radius:20px;padding:1px 12px;font-size:15px}
+.col .it{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;border-right:5px solid var(--cc);display:flex;justify-content:space-between;gap:10px;align-items:center;box-shadow:0 1px 6px #0b2a5b12}
+.col .it:hover{transform:translateY(-1px);box-shadow:0 4px 12px #0b2a5b22}
+.col .it .k{font-size:12px;color:var(--cc);font-weight:700}.col .it b{display:block;font-size:14.5px}.col .it small{display:block;color:var(--mu);font-size:12.5px}
+.col .dn{text-align:center;min-width:58px;background:var(--cb);color:var(--cc);border-radius:12px;padding:6px 8px}.col .dn b{font-size:22px;line-height:1.1;color:var(--cc)}.col .dn small{color:var(--cc);font-size:11px}
+.col .scroll{max-height:62vh;overflow:auto}
+.tl .day{font-weight:800;color:var(--mu);margin:18px 0 8px;font-size:14px}.tl .ev{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 8px #0b2a5b10}
+.tl .ei{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}.tl .ev .tx{flex:1;min-width:0}.tl .ev b{display:block}.tl .ev small{color:var(--mu)}
+.tl .tm{color:var(--mu);font-size:12.5px;white-space:nowrap}
+.tab{display:none}
+#login{max-width:400px;margin:10vh auto;text-align:center;padding:0 16px}#login .card{padding:34px;box-shadow:0 20px 50px #0b2a5b30}
+#login .lg{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,var(--red),#a30f16);color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.toast{position:fixed;bottom:90px;right:20px;background:#111827;color:#fff;padding:12px 20px;border-radius:14px;z-index:50}
+@media(max-width:760px){
+ header{padding:0 14px;height:58px}header .ttl small{display:none}header .ttl b{font-size:15px}
+ nav{position:fixed;bottom:0;left:0;right:0;margin:0;background:#fff;border-top:1px solid var(--line);z-index:9;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0b2a5b1a}
+ nav a{flex:1;flex-direction:column;gap:2px;padding:7px 2px;font-size:11.5px;color:var(--mu);border-radius:12px}nav a.on{background:#e8eefb;color:var(--navy)}nav a svg{width:22px;height:22px}
+ .hact button span{display:none}.hact button{padding:9px 11px}
+ main{padding:12px 12px 96px}.two{grid-template-columns:1fr}
+ .tbw{display:none}.mcards{display:block}
+ .kp{grid-template-columns:1fr 1fr;gap:8px}.kp .card{gap:10px;padding:10px 12px}.kp .ico{width:38px;height:38px;border-radius:12px}.kp .ico svg{width:20px;height:20px}.kp b{font-size:22px}.kp small{font-size:11.5px}.kp .sub{font-size:10.5px}.dw .two.pf{grid-template-columns:1fr 1fr}.dw .two.pf .card{padding:12px}
+ .hero{padding:18px}.search{font-size:16px}
+ .res .it{flex-direction:column;align-items:flex-start}.res .bd{justify-content:flex-start}
+ .pg h2{font-size:20px}.tl .ev{flex-wrap:wrap}.dw{padding:16px}
+}
+.seg{display:flex;height:14px;border-radius:10px;overflow:hidden;background:#e6ebf3}.seg i{display:block;height:100%}
+.lgd{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mu)}.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px}
+.ar{display:flex;align-items:center;gap:14px;padding:12px 14px;border-bottom:1px solid #eef1f6;cursor:pointer;border-radius:12px}.ar:hover{background:#f0f5fd}.ar .dot{width:6px;align-self:stretch;border-radius:6px;background:var(--cc)}.ar .mn{flex:1;min-width:0}.ar .mn b{display:block}.ar small{color:var(--mu);font-size:12.5px}.ar .dt{color:var(--mu);font-size:13px;min-width:90px;text-align:center}.ar .dd{min-width:76px;text-align:center;border-radius:12px;padding:6px 8px}.ar .dd b{font-size:20px;line-height:1.1;display:block}.ar .dd small{color:inherit;font-size:11px}
+.mh{display:flex;justify-content:space-between;align-items:center;background:var(--cc);color:#fff;padding:10px 16px;border-radius:14px;margin:18px 0 8px;font-weight:800}.mh b{background:#ffffff33;border-radius:20px;padding:1px 12px}
+.mb{background:#fff;border-radius:16px;padding:4px 12px;box-shadow:0 2px 10px #0b2a5b10}.tr2{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #eef1f6;cursor:pointer}.tr2:last-child{border:0}.tr2:hover{background:#f0f5fd}.tr2 .dy{width:42px;height:42px;border-radius:12px;background:#eef2f8;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--navy);flex:none}.tr2 .mn{flex:1;min-width:0}.tr2 .mn b{display:block}.tr2 small{color:var(--mu);font-size:12.5px}
+.pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.pcd{cursor:pointer;border-top:5px solid var(--cc);padding:16px}.pcd:hover{transform:translateY(-2px)}.pcd .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pcd .who small{display:block;color:var(--mu);font-size:12.5px}.lc{margin-top:10px}.lc .lt{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}.pb{height:9px;border-radius:9px;background:#e6ebf3;overflow:hidden}.pb i{display:block;height:100%;border-radius:9px}.lc small{color:var(--mu);font-size:12px}
+@media(max-width:760px){.ar{flex-wrap:wrap;gap:8px}.ar .dt{min-width:0;order:3}.ar .dd{order:2}.pc{grid-template-columns:1fr}}
+@media print{header,nav,.bar,button{display:none}}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -54,47 +101,76 @@ function toast(m){const t=document.createElement('div');t.className='toast';t.te
 const isAdmin=()=>me&&me.role==='admin';
 const stats=()=>{let ce=0,cs=0,de=0,ds=0,full=0,tot=0;data.forEach(r=>{const a=days(r.car_exp),b=days(r.drv_exp);if(a!==null){a<0?ce++:a<=90&&cs++}if(b!==null){b<0?de++:b<=90&&ds++}r.docs.forEach(x=>{tot++;x&&full++})});return{ce,cs,de,ds,full,tot}};
 
+
+const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',car:'<path d="M5 16V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1"/><circle cx="16.5" cy="19" r="1"/>',alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',down:'<path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',up:'<path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',check:'<path d="m5 12 5 5 9-10"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]||''}</svg>`;
+const ini=n=>String(n||'?').trim().charAt(0)||'?';
 async function boot(){try{me=await api('/api/me');await load()}catch(e){me=null}render()}
 async function load(){data=await api('/api/fleet')}
 function render(){
  const app=$('#app');
- if(!me){app.innerHTML=`<div id="login"><div class="card"><div style="font-size:42px;color:var(--red);font-weight:800">E</div><h2 style="margin:8px 0 18px">إدارة الأسطول</h2><div class="fl"><input id="u" placeholder="اسم المستخدم" autocomplete="username"></div><div class="fl"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div><button class="red" style="width:100%;margin-top:8px" id="lg">دخول</button><p id="le" style="color:var(--bad);margin-top:10px"></p></div></div>`;
+ if(!me){app.innerHTML=`<div id="login"><div class="card"><div class="lg">E</div><h2 style="margin:4px 0 2px">إدارة الأسطول</h2><p style="color:var(--mu);margin-bottom:16px">السويدي إيجيتك · إدارة الحركة</p><div class="fl"><input id="u" placeholder="اسم المستخدم" autocomplete="username"></div><div class="fl"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div><button class="red" style="width:100%;margin-top:8px" id="lg">دخول</button><p id="le" style="color:var(--bad);margin-top:10px"></p></div></div>`;
   const go=async()=>{try{me=await api('/api/login',{method:'POST',body:{username:$('#u').value,password:$('#p').value}});await load();render()}catch(e){$('#le').textContent=e.message}};
   $('#lg').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};return}
- const tabs=[['home','بحث'],['grid','السجل'],['alerts','التنبيهات'],['log','سجل التعديلات']];
- app.innerHTML=`<header><div class="logo">E</div><b>السويدي إيجيتك · الأسطول</b><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${t[1]}</a>`).join('')}</nav><a href="/api/export.xlsx"><button class="sec sm">تصدير Excel</button></a> <button class="sec sm" id="lo">خروج</button></header><main id="m"></main>`;
+ const tabs=[['home','بحث','search'],['grid','السجل','grid'],['alerts','التنبيهات','bell'],['log','التعديلات','clock']];
+ app.innerHTML=`<header><div class="logo">E</div><div class="ttl"><b>إدارة الأسطول</b><small>السويدي إيجيتك · الحركة</small></div><nav>${tabs.map(t=>`<a class="${view===t[0]?'on':''}" data-v="${t[0]}">${ic(t[2])}<span>${t[1]}</span></a>`).join('')}</nav><div class="hact"><a href="/api/export.xlsx"><button>${ic('down')}<span>تصدير Excel</span></button></a><button id="lo">${ic('out')}<span>خروج</span></button></div></header><main id="m"></main>`;
  document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{view=a.dataset.v;render()});
  $('#lo').onclick=async()=>{await api('/api/logout',{method:'POST'});me=null;render()};
  ({home,grid,alerts,log})[view]();
 }
-function kpis(){const s=stats();return`<div class="kp"><div class="card"><small>السيارات</small><b>${data.length}</b></div><div class="card"><small>رخص منتهية</small><b style="color:var(--bad)">${s.ce+s.de}</b><small>${s.ce} سيارة · ${s.de} سائق</small></div><div class="card"><small>تنتهي خلال 90 يوم</small><b style="color:#b7791f">${s.cs+s.ds}</b><small>${s.cs} سيارة · ${s.ds} سائق</small></div><div class="card"><small>اكتمال المستندات</small><b style="color:var(--ok)">${s.tot?Math.round(s.full/s.tot*100):0}%</b><small>${s.full} من ${s.tot}</small></div></div>`}
+function kpis(){const s=stats();const k=(ico,bg,fg,l,v,sub)=>`<div class="card"><div class="ico" style="background:${bg};color:${fg}">${ic(ico)}</div><div><small>${l}</small><b style="color:${fg}">${v}</b><span class="sub">${sub||'&nbsp;'}</span></div></div>`;
+ return`<div class="kp">${k('car','#e6eefb','#0b2a5b','إجمالي السيارات',data.length,'سيارة وسائق')}${k('alert','#fde3e3','#c4121b','رخص منتهية',s.ce+s.de,s.ce+' سيارة · '+s.de+' سائق')}${k('clock','#fff1c9','#a86a00','تنتهي خلال 90 يوم',s.cs+s.ds,s.cs+' سيارة · '+s.ds+' سائق')}${k('doc','#dcf6e6','#0b7a3b','اكتمال المستندات',(s.tot?Math.round(s.full/s.tot*100):0)+'%',s.full+' من '+s.tot)}</div>`}
 function match(r,qs){if(!qs)return true;return norm([r.driver,r.plate,r.line,r.company,r.vtype,r.model,r.affil].join(' ')).includes(norm(qs))}
 function home(){
- $('#m').innerHTML=kpis()+`<div class="card"><input class="search" id="s" placeholder="اكتب اسم السائق أو اللوحة أو الخط…" value="${esc(query)}" autofocus><div class="res" id="res" style="margin-top:12px"></div></div>`;
- const draw=()=>{const l=data.filter(r=>match(r,query)).slice(0,query?30:8);$('#res').innerHTML=(query?'':'<small style="color:var(--mu)">آخر السجلات، اكتب للبحث</small>')+l.map(r=>{const a=st(r.car_exp),b=st(r.drv_exp);return`<div class="it" data-id="${r.id}"><div><b>${esc(r.driver||'بدون سائق')}</b><br><small style="color:var(--mu)">${esc(r.line)} · ${esc(r.plate)} · ${esc(r.vtype)}</small></div><div><span class="b ${a[0]}">سيارة: ${a[1]}</span> <span class="b ${b[0]}">سائق: ${b[1]}</span></div></div>`}).join('')||'<p style="padding:14px;color:var(--mu)">مفيش نتيجة</p>';document.querySelectorAll('.it[data-id]').forEach(e=>e.onclick=()=>profile(+e.dataset.id))};
+ $('#m').innerHTML=`<div class="hero"><h2>دوّر على أي سائق أو سيارة</h2><p>اكتب الاسم أو رقم اللوحة أو الخط وهتشوف كل بياناته ووثائقه</p><div class="sbox">${ic('search')}<input class="search" id="s" placeholder="اكتب اسم السائق أو اللوحة أو الخط…" value="${esc(query)}" autofocus></div></div>`+kpis()+`<div class="card"><h3 style="margin-bottom:6px" id="rt"></h3><div class="res" id="res"></div></div>`;
+ const draw=()=>{const l=data.filter(r=>match(r,query)).slice(0,query?30:8);$('#rt').textContent=query?('النتائج ('+l.length+')'):'آخر السجلات';$('#res').innerHTML=l.map(r=>{const a=st(r.car_exp),b=st(r.drv_exp);return`<div class="it" data-id="${r.id}"><div class="who"><div class="av">${esc(ini(r.driver))}</div><div><b>${esc(r.driver||'بدون سائق')}</b><small>${esc(r.line)} · ${esc(r.plate)} · ${esc(r.vtype)}</small></div></div><div class="bd"><span class="b ${a[0]}">سيارة: ${a[1]}</span><span class="b ${b[0]}">سائق: ${b[1]}</span></div></div>`}).join('')||'<p style="padding:14px;color:var(--mu)">مفيش نتيجة</p>';document.querySelectorAll('.it[data-id]').forEach(e=>e.onclick=()=>profile(+e.dataset.id))};
  $('#s').oninput=e=>{query=e.target.value;draw()};draw()}
 function grid(){
  const f=r=>{const a=days(r.car_exp),b=days(r.drv_exp);const m=Math.min(a??9e9,b??9e9);
   if(filter==='exp')return(a!==null&&a<0)||(b!==null&&b<0);if(filter==='soon')return m>=0&&m<=90;if(filter==='miss')return r.docs.some(x=>!x);return true};
- $('#m').innerHTML=`<div class="bar">${[['all','الكل'],['exp','منتهية'],['soon','قريبة'],['miss','مستندات ناقصة']].map(c=>`<span class="chip ${filter===c[0]?'on':''}" data-f="${c[0]}">${c[1]}</span>`).join('')}<input id="s" style="max-width:260px" placeholder="بحث…" value="${esc(query)}">${isAdmin()?'<button class="red" id="add" style="margin-right:auto">+ إضافة سيارة / سائق</button>':''}</div><div class="card tbw"><table><thead><tr><th>م</th><th>خط السير</th><th>السائق</th><th>اللوحة</th><th>النوع</th><th>التبعية</th><th>رخصة السيارة</th><th>رخصة السائق</th>${DOCN.map(d=>`<th>${d}</th>`).join('')}<th>ملفات</th></tr></thead><tbody id="tb"></tbody></table></div>`;
- const draw=()=>{const l=data.filter(r=>f(r)&&match(r,query));$('#tb').innerHTML=l.map((r,i)=>{const a=st(r.car_exp),b=st(r.drv_exp);return`<tr class="row" data-id="${r.id}"><td>${i+1}</td><td>${esc(r.line)}</td><td>${esc(r.driver)}</td><td>${esc(r.plate)}</td><td>${esc(r.vtype)}</td><td>${esc(r.affil)}</td><td>${esc(r.car_exp)}<br><span class="b ${a[0]}">${a[1]}</span></td><td>${esc(r.drv_exp)}<br><span class="b ${b[0]}">${b[1]}</span></td>${r.docs.map(x=>`<td><span class="b ${x?'g':'r'}">${x?'✓':'✗'}</span></td>`).join('')}<td>${r.files||''}</td></tr>`}).join('');document.querySelectorAll('tr.row').forEach(e=>e.onclick=()=>profile(+e.dataset.id))};
+ $('#m').innerHTML=`<div class="pg"><div><h2>سجل الأسطول</h2><small id="cnt"></small></div>${isAdmin()?'<button class="red" id="add">'+ic('plus')+' إضافة سيارة / سائق</button>':''}</div><div class="bar">${[['all','الكل'],['exp','منتهية'],['soon','قريبة'],['miss','مستندات ناقصة']].map(c=>`<span class="chip ${filter===c[0]?'on':''}" data-f="${c[0]}">${c[1]}</span>`).join('')}<input id="s" style="max-width:260px" placeholder="بحث…" value="${esc(query)}"></div><div class="card tbw"><table><thead><tr><th>م</th><th>خط السير</th><th>السائق</th><th>اللوحة</th><th>النوع</th><th>التبعية</th><th>رخصة السيارة</th><th>رخصة السائق</th>${DOCN.map(d=>`<th>${d}</th>`).join('')}<th>ملفات</th></tr></thead><tbody id="tb"></tbody></table></div><div class="mcards" id="mc"></div>`;
+ const draw=()=>{const l=data.filter(r=>f(r)&&match(r,query));$('#tb').innerHTML=l.map((r,i)=>{const a=st(r.car_exp),b=st(r.drv_exp);return`<tr class="row" data-id="${r.id}"><td>${i+1}</td><td>${esc(r.line)}</td><td>${esc(r.driver)}</td><td>${esc(r.plate)}</td><td>${esc(r.vtype)}</td><td>${esc(r.affil)}</td><td>${esc(r.car_exp)}<br><span class="b ${a[0]}">${a[1]}</span></td><td>${esc(r.drv_exp)}<br><span class="b ${b[0]}">${b[1]}</span></td>${r.docs.map(x=>`<td><span class="b ${x?'g':'r'}">${x?'✓':'✗'}</span></td>`).join('')}<td>${r.files||''}</td></tr>`}).join('');$('#cnt').textContent=l.length+' من '+data.length;$('#mc').innerHTML=l.map(r=>{const a=st(r.car_exp),b=st(r.drv_exp),miss=r.docs.filter(x=>!x).length;return`<div class="mc" data-id="${r.id}"><div class="t"><div class="av">${esc(ini(r.driver))}</div><div><b>${esc(r.driver||'بدون سائق')}</b><small>${esc(r.line)}</small></div></div><div class="rw"><span>${esc(r.plate)} · ${esc(r.vtype)}</span></div><div class="rw"><span class="b ${a[0]}">سيارة: ${a[1]}</span><span class="b ${b[0]}">سائق: ${b[1]}</span><span class="b ${miss?'r':'g'}">${miss?miss+' مستند ناقص':'المستندات كاملة'}</span></div></div>`}).join('');document.querySelectorAll('tr.row,.mc').forEach(e=>e.onclick=()=>profile(+e.dataset.id))};
  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;grid()});
  $('#s').oninput=e=>{query=e.target.value;draw()};if($('#add'))$('#add').onclick=()=>editor(null);draw()}
+let alertV='C',alertF='all',alertT='all';
+function alertItems(){const it=[];data.forEach(r=>[['car_exp','رخصة السيارة',r.plate,'car'],['drv_exp','رخصة السائق',r.driver,'drv']].forEach(([k,n,w,t])=>{const d=days(r[k]);if(d!==null&&d<=90)it.push({d,r,n,w,t,date:r[k]})}));it.sort((x,y)=>x.d-y.d);return it}
+const lvl=d=>d<0?['r','#c4121b','#fde3e3','منتهية']:d<=30?['o','#d98200','#fff1c9','أقل من 30 يوم']:['b','#2563eb','#e3edff','31 إلى 90 يوم'];
+function aSummary(it){const c=[it.filter(x=>x.d<0).length,it.filter(x=>x.d>=0&&x.d<=30).length,it.filter(x=>x.d>30).length];const t=c[0]+c[1]+c[2]||1;
+ return`<div class="card" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px"><b>${it.length} تنبيه يحتاج متابعة</b><span style="color:var(--mu);font-size:13px">من أصل ${data.length} سيارة</span></div><div class="seg"><i style="width:${c[0]/t*100}%;background:#c4121b"></i><i style="width:${c[1]/t*100}%;background:#d98200"></i><i style="width:${c[2]/t*100}%;background:#2563eb"></i></div><div class="lgd"><span><i style="background:#c4121b"></i>منتهية ${c[0]}</span><span><i style="background:#d98200"></i>أقل من 30 يوم ${c[1]}</span><span><i style="background:#2563eb"></i>31 إلى 90 يوم ${c[2]}</span></div></div>`}
 function alerts(){
- const col=(t,c,fn)=>{const items=[];data.forEach(r=>[['car_exp','رخصة السيارة',r.plate],['drv_exp','رخصة السائق',r.driver]].forEach(([k,n,w])=>{const d=days(r[k]);if(d!==null&&fn(d))items.push({d,r,n,w})}));items.sort((a,b)=>a.d-b.d);return`<div class="col"><h3 style="background:${c}">${t} (${items.length})</h3>${items.map(x=>`<div class="it" data-id="${x.r.id}"><b>${x.n}</b> · ${esc(x.w)}<small>${esc(x.r.line)} · ${esc(x.r.driver)}</small><small>${x.r[x.n==='رخصة السيارة'?'car_exp':'drv_exp']} (${x.d<0?'منذ '+(-x.d):'بعد '+x.d} يوم)</small></div>`).join('')||'<small style="padding:8px;display:block">لا يوجد</small>'}</div>`};
- $('#m').innerHTML=kpis()+`<div class="board">${col('منتهية','#c4121b',d=>d<0)}${col('خلال 30 يوم','#b7791f',d=>d>=0&&d<=30)}${col('31 إلى 90 يوم','#2563eb',d=>d>30&&d<=90)}</div>`;
- document.querySelectorAll('.it[data-id]').forEach(e=>e.onclick=()=>profile(+e.dataset.id))}
+ const it=alertItems();
+ const sw='';
+ let body='';
+ if(alertV==='A'){
+  const f=it.filter(x=>(alertF==='all'||(alertF==='r'&&x.d<0)||(alertF==='o'&&x.d>=0&&x.d<=30)||(alertF==='b'&&x.d>30))&&(alertT==='all'||x.t===alertT));
+  body=aSummary(it)+`<div class="bar">${[['all','الكل'],['r','منتهية'],['o','أقل من 30'],['b','31 إلى 90']].map(c=>`<span class="chip ${alertF===c[0]?'on':''}" data-af="${c[0]}">${c[1]}</span>`).join('')}<span style="width:8px"></span>${[['all','سيارات وسائقين'],['car','سيارات'],['drv','سائقين']].map(c=>`<span class="chip ${alertT===c[0]?'on':''}" data-at="${c[0]}">${c[1]}</span>`).join('')}</div><div class="card" style="padding:6px">${f.map(x=>{const L=lvl(x.d);return`<div class="ar" data-id="${x.r.id}" style="--cc:${L[1]}"><div class="dot"></div><div class="mn"><b>${esc(x.w||'-')}</b><small>${x.n} · ${esc(x.r.line)}</small></div><div class="dt">${esc(x.date)}</div><div class="dd" style="background:${L[2]};color:${L[1]}"><b>${Math.abs(x.d)}</b><small>${x.d<0?'يوم تأخير':'يوم متبقي'}</small></div></div>`}).join('')||'<p style="padding:16px;color:var(--mu)">لا يوجد</p>'}</div>`;
+ }else if(alertV==='B'){
+  const exp=it.filter(x=>x.d<0);const up=it.filter(x=>x.d>=0);const g={};up.forEach(x=>{const d=new Date(x.date+'T00:00:00');const k=d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});(g[k]=g[k]||[]).push(x)});
+  const row=x=>{const L=lvl(x.d);return`<div class="tr2" data-id="${x.r.id}"><div class="dy"><b>${new Date(x.date+'T00:00:00').getDate()}</b></div><div class="mn"><b>${esc(x.w||'-')}</b><small>${x.n} · ${esc(x.r.line)}</small></div><span class="b" style="background:${L[2]};color:${L[1]}">${x.d<0?'متأخر '+(-x.d):'بعد '+x.d} يوم</span></div>`};
+  body=aSummary(it)+(exp.length?`<div class="mh" style="--cc:#c4121b"><span>منتهية بالفعل</span><b>${exp.length}</b></div><div class="mb">${exp.map(row).join('')}</div>`:'')+Object.keys(g).map(k=>`<div class="mh" style="--cc:${g[k][0].d<=30?'#d98200':'#2563eb'}"><span>${k}</span><b>${g[k].length}</b></div><div class="mb">${g[k].map(row).join('')}</div>`).join('');
+ }else{
+  const m={};it.forEach(x=>{(m[x.r.id]=m[x.r.id]||{r:x.r,list:[]}).list.push(x)});const ps=Object.values(m).sort((a,b)=>a.list[0].d-b.list[0].d);
+  const bar=x=>{const L=lvl(x.d);const pct=Math.max(4,Math.min(100,(90-Math.max(x.d,0))/90*100));return`<div class="lc"><div class="lt"><span>${x.n}</span><b style="color:${L[1]}">${x.d<0?'منتهية منذ '+(-x.d)+' يوم':'باقي '+x.d+' يوم'}</b></div><div class="pb"><i style="width:${x.d<0?100:pct}%;background:${L[1]}"></i></div><small>${esc(x.date)}</small></div>`};
+  body=aSummary(it)+`<div class="pc">${ps.map(p=>{const L=lvl(p.list[0].d);return`<div class="card pcd" data-id="${p.r.id}" style="--cc:${L[1]}"><div class="who"><div class="av" style="background:${L[1]}">${esc(ini(p.r.driver))}</div><div><b>${esc(p.r.driver||'بدون سائق')}</b><small>${esc(p.r.line)} · ${esc(p.r.plate)}</small></div></div>${p.list.map(bar).join('')}</div>`}).join('')}</div>`;
+ }
+ $('#m').innerHTML=`<div class="pg"><div><h2>لوحة التنبيهات</h2><small>التراخيص المنتهية أو القريبة من الانتهاء (90 يوم)، اضغط على أي بند لفتح الملف</small></div></div>`+sw+body;
+ document.querySelectorAll('[data-av]').forEach(c=>c.onclick=()=>{alertV=c.dataset.av;alerts()});
+ document.querySelectorAll('[data-af]').forEach(c=>c.onclick=()=>{alertF=c.dataset.af;alerts()});
+ document.querySelectorAll('[data-at]').forEach(c=>c.onclick=()=>{alertT=c.dataset.at;alerts()});
+ document.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>profile(+e.dataset.id))}
 async function log(){
- const l=await api('/api/audit');const A={add:'إضافة',edit:'تعديل',delete:'حذف','doc+':'رفع وثيقة','doc-':'حذف وثيقة'};
- $('#m').innerHTML=`<div class="card"><h3 style="margin-bottom:10px">آخر 100 تعديل</h3><table><thead><tr><th>الوقت</th><th>المستخدم</th><th>العملية</th><th>السجل</th><th></th></tr></thead><tbody>${l.map((a,i)=>{const o=JSON.parse(a.after||a.before||'{}');return`<tr><td>${new Date(a.ts).toLocaleString('ar-EG')}</td><td>${esc(a.username)}</td><td>${A[a.action]||a.action}</td><td>${esc(o.driver||o.plate||o.kind||a.fleet_id)}</td><td>${isAdmin()&&!a.undone&&['add','edit','delete'].includes(a.action)?`<button class="sec sm" data-u="${a.id}">تراجع</button>`:a.undone?'<span class="b n">تم التراجع</span>':''}</td></tr>`}).join('')}</tbody></table></div>`;
+ const l=await api('/api/audit');const A={add:['إضافة','plus','#dcf6e6','#0b7a3b'],edit:['تعديل','edit','#e3edff','#1d4ed8'],delete:['حذف','trash','#fde3e3','#c4121b'],'doc+':['رفع وثيقة','up','#fff1c9','#a86a00'],'doc-':['حذف وثيقة','trash','#fde3e3','#c4121b']};
+ let last='',h='';l.forEach(a=>{const o=JSON.parse(a.after||a.before||'{}');const d=new Date(a.ts);const dk=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});if(dk!==last){h+=`<div class="day">${dk}</div>`;last=dk}const m=A[a.action]||[a.action,'edit','#e6ebf3','#6b7a93'];
+  h+=`<div class="ev"><div class="ei" style="background:${m[2]};color:${m[3]}">${ic(m[1])}</div><div class="tx"><b>${m[0]}: ${esc(o.driver||o.plate||o.kind||a.fleet_id)}</b><small>${esc(a.username)}${o.line?' · '+esc(o.line):''}</small></div><span class="tm">${d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</span>${isAdmin()&&!a.undone&&['add','edit','delete'].includes(a.action)?`<button class="sec sm" data-u="${a.id}">${ic('undo')} تراجع</button>`:a.undone?'<span class="b n">تم التراجع</span>':''}</div>`});
+ $('#m').innerHTML=`<div class="pg"><div><h2>سجل التعديلات</h2><small>كل تعديل بيتسجل باسم اللي عمله، وتقدر تتراجع عنه</small></div></div><div class="tl">${h||'<div class="card" style="color:var(--mu)">لسه مفيش تعديلات</div>'}</div>`;
  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{await api('/api/undo/'+b.dataset.u,{method:'POST'});await load();toast('تم التراجع');log()}catch(e){toast(e.message)}})}
 function overlay(html){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dw">${html}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
 async function profile(id){
  const r=data.find(x=>x.id===id);if(!r)return;const docs=await api('/api/fleet/'+id+'/docs');const a=st(r.car_exp),b=st(r.drv_exp);
  const byKind=k=>docs.filter(d=>d.kind===k);
  const o=overlay(`<div style="display:flex;justify-content:space-between;align-items:center"><h2>${esc(r.driver||'بدون سائق')}</h2><button class="sec sm" id="x">إغلاق</button></div><p style="color:var(--mu);margin:4px 0 14px">${esc(r.line)} · ${esc(r.company)}</p>
- <div class="two"><div class="card"><small>السيارة</small><br><b>${esc(r.vtype)} ${esc(r.model)}</b><br>${esc(r.plate)}<br>${esc(r.affil)}</div><div class="card"><small>رخصة السيارة</small><br><b>${esc(r.car_exp)}</b><br><span class="b ${a[0]}">${a[1]}</span></div></div>
- <div class="two" style="margin-top:10px"><div class="card"><small>رخصة السائق</small><br><b>${esc(r.drv_exp)}</b><br><span class="b ${b[0]}">${b[1]}</span></div><div class="card"><small>ملاحظات</small><br>${esc(r.notes)||'-'}</div></div>
+ <div class="two pf"><div class="card"><small>السيارة</small><br><b>${esc(r.vtype)} ${esc(r.model)}</b><br>${esc(r.plate)}<br>${esc(r.affil)}</div><div class="card"><small>رخصة السيارة</small><br><b>${esc(r.car_exp)}</b><br><span class="b ${a[0]}">${a[1]}</span></div></div>
+ <div class="two pf" style="margin-top:10px"><div class="card"><small>رخصة السائق</small><br><b>${esc(r.drv_exp)}</b><br><span class="b ${b[0]}">${b[1]}</span></div><div class="card"><small>ملاحظات</small><br>${esc(r.notes)||'-'}</div></div>
  <h3 style="margin:16px 0 8px">الوثائق</h3><div class="dg">${DOCK.map((k,i)=>{const f=byKind(k);return`<div class="dc"><div class="th" data-open="${f[0]?f[0].id:''}" data-mime="${f[0]?f[0].mime:''}">${f[0]&&f[0].mime.startsWith('image')?`<img src="/api/docs/${f[0].id}" loading="lazy">`:f[0]?'PDF':'لا توجد صورة'}</div><small>${DOCN[i]}</small><br><span class="b ${r.docs[i]?'g':'r'}">${r.docs[i]?'مكتمل':'ناقص'}</span>${isAdmin()?`<div style="margin-top:6px"><button class="sm" data-up="${k}">📷 تصوير / رفع</button></div>`:''}${f[0]&&isAdmin()?`<div style="margin-top:4px"><button class="sec sm" data-del="${f[0].id}">حذف</button></div>`:''}</div>`}).join('')}</div>
  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">${isAdmin()?'<button id="ed">تعديل البيانات</button><button class="sec" id="rm" style="color:var(--bad)">حذف السجل</button>':''}<button class="sec" id="hi">سجل التعديلات</button></div><div id="hist"></div>
  <input type="file" id="fi" accept="image/*,application/pdf" capture="environment" hidden>`);
