@@ -82,9 +82,22 @@ th{background:var(--navy);color:#fff;padding:11px 8px;font-size:12.5px;position:
 .mb{background:#fff;border-radius:16px;padding:4px 12px;box-shadow:0 2px 10px #0b2a5b10}.tr2{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #eef1f6;cursor:pointer}.tr2:last-child{border:0}.tr2:hover{background:#f0f5fd}.tr2 .dy{width:42px;height:42px;border-radius:12px;background:#eef2f8;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--navy);flex:none}.tr2 .mn{flex:1;min-width:0}.tr2 .mn b{display:block}.tr2 small{color:var(--mu);font-size:12.5px}
 .pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.pcd{cursor:pointer;border-top:5px solid var(--cc);padding:16px}.pcd:hover{transform:translateY(-2px)}.pcd .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pcd .who small{display:block;color:var(--mu);font-size:12.5px}.lc{margin-top:10px}.lc .lt{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}.pb{height:9px;border-radius:9px;background:#e6ebf3;overflow:hidden}.pb i{display:block;height:100%;border-radius:9px}.lc small{color:var(--mu);font-size:12px}
 @media(max-width:760px){.ar{flex-wrap:wrap;gap:8px}.ar .dt{min-width:0;order:3}.ar .dd{order:2}.pc{grid-template-columns:1fr}}
-@media print{header,nav,.bar,button{display:none}}
+
+.sh{width:794px;background:#fff;color:#0f1f3a;padding:34px 38px;direction:rtl;font-family:Cairo,Tahoma,Arial,sans-serif}
+.sh .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #d71920;padding-bottom:12px;margin-bottom:16px}
+.sh .hd .lg{display:flex;gap:10px;align-items:center}.sh .hd .lo{background:#d71920;color:#fff;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.sh h1{font-size:25px;font-weight:800}.sh .sb{color:#6b7a93;font-size:12px}
+.sh .nm{background:#0b2a5b;color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:14px}.sh .nm b{font-size:22px;display:block}.sh .nm span{opacity:.8;font-size:13px}
+.sh .gr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}.sh .gr div{border:1px solid #dfe5ef;border-radius:10px;padding:8px 12px}.sh .gr small{display:block;color:#6b7a93;font-size:11px}.sh .gr b{font-size:14px}
+.sh h3{font-size:15px;margin:14px 0 8px;color:#0b2a5b;border-right:5px solid #d71920;padding-right:8px}
+.sh .lc2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sh .lc2 div{border:1px solid #dfe5ef;border-radius:10px;padding:10px 14px}.sh .lc2 small{color:#6b7a93;font-size:11px}.sh .lc2 b{font-size:17px;display:block;margin:2px 0 4px}
+.sh table{width:100%;border-collapse:collapse;font-size:13px}.sh th{background:#eef2f8;color:#0b2a5b;padding:6px;border:1px solid #dfe5ef}.sh td{padding:6px;border:1px solid #dfe5ef;text-align:center}
+.sh .im{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sh .im div{border:1px solid #dfe5ef;border-radius:10px;padding:6px;text-align:center;page-break-inside:avoid;break-inside:avoid}.sh .im img{width:100%;max-height:300px;object-fit:contain;border-radius:6px}.sh .im small{display:block;font-size:12px;margin-top:4px;color:#33425d}
+.sh .ft{margin-top:16px;color:#6b7a93;font-size:11px;border-top:1px solid #dfe5ef;padding-top:8px;display:flex;justify-content:space-between}
+@media print{html,body{background:#fff!important}@page{size:A4;margin:8mm}body>*:not(#sheet){display:none!important}#sheet{display:block!important;position:static!important}.sh{width:auto;padding:0}}
+@media(max-width:760px){}
 </style></head><body>
-<div id="app"></div>
+<div id="app"></div><div id="sheet" style="position:fixed;left:-9999px;top:0"></div>
 <script>
 const $=s=>document.querySelector(s);
 const KINDS=[['car_license','رخصة السيارة'],['driver_license','رخصة السائق'],['drug_test','تحليل مخدرات'],['medical','باطنة ونظر'],['police_record','فيش'],['safe_driving','قيادة آمنة'],['other','أخرى']];
@@ -165,6 +178,38 @@ async function log(){
  $('#m').innerHTML=`<div class="pg"><div><h2>سجل التعديلات</h2><small>كل تعديل بيتسجل باسم اللي عمله، وتقدر تتراجع عنه</small></div></div><div class="tl">${h||'<div class="card" style="color:var(--mu)">لسه مفيش تعديلات</div>'}</div>`;
  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{await api('/api/undo/'+b.dataset.u,{method:'POST'});await load();toast('تم التراجع');log()}catch(e){toast(e.message)}})}
 function overlay(html){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dw">${html}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
+
+async function buildSheet(r,docs){
+ const a=st(r.car_exp),b=st(r.drv_exp);const now=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+ const imgs=docs.filter(d=>d.mime.startsWith('image'));const pdfs=docs.filter(d=>!d.mime.startsWith('image'));
+ const kn=Object.fromEntries(KINDS);
+ const chip=x=>`<span class="b ${x[0]}">${x[1]}</span>`;
+ const html=`<div class="sh"><div class="hd"><div class="lg"><div class="lo">E</div><div><h1>ملف سائق وسيارة</h1><div class="sb">السويدي إيجيتك · إدارة الحركة</div></div></div><div class="sb">تاريخ الطباعة: ${now}</div></div>
+ <div class="nm"><b>${esc(r.driver||'بدون سائق')}</b><span>${esc(r.line)} · ${esc(r.company)}</span></div>
+ <div class="gr"><div><small>رقم اللوحة</small><b>${esc(r.plate)||'-'}</b></div><div><small>نوع السيارة</small><b>${esc(r.vtype)||'-'}</b></div><div><small>الموديل</small><b>${esc(r.model)||'-'}</b></div><div><small>التبعية</small><b>${esc(r.affil)||'-'}</b></div><div><small>خط السير</small><b>${esc(r.line)||'-'}</b></div><div><small>الشركة</small><b>${esc(r.company)||'-'}</b></div></div>
+ <h3>التراخيص</h3><div class="lc2"><div><small>رخصة السيارة</small><b>${esc(r.car_exp)||'غير مسجل'}</b>${chip(a)}</div><div><small>رخصة السائق</small><b>${esc(r.drv_exp)||'غير مسجل'}</b>${chip(b)}</div></div>
+ <h3>المستندات</h3><table><thead><tr>${DOCN.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody><tr>${r.docs.map(x=>`<td><span class="b ${x?'g':'r'}">${x?'مكتمل':'ناقص'}</span></td>`).join('')}</tr></tbody></table>
+ ${r.notes?`<h3>ملاحظات</h3><div style="border:1px solid #dfe5ef;border-radius:10px;padding:8px 12px;font-size:13px">${esc(r.notes)}</div>`:''}
+ ${imgs.length?`<h3>صور المستندات</h3><div class="im">${imgs.map(d=>`<div><img src="/api/docs/${d.id}"><small>${esc(kn[d.kind]||d.kind)}</small></div>`).join('')}</div>`:''}
+ ${pdfs.length?`<p style="font-size:12px;color:#6b7a93;margin-top:8px">ملفات PDF مرفقة في النظام: ${pdfs.map(d=>esc(kn[d.kind]||d.kind)).join('، ')}</p>`:''}
+ <div class="ft"><span>طُبع من نظام إدارة الأسطول</span><span>${esc(r.driver||'')} · ${esc(r.plate||'')}</span></div></div>`;
+ const el=$('#sheet');el.innerHTML=html;
+ await Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
+ return el;
+}
+function loadScript(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>rej(new Error('تعذر تحميل أداة PDF'));document.head.appendChild(s)})}
+async function printFile(r){const docs=await api('/api/fleet/'+r.id+'/docs');await buildSheet(r,docs);setTimeout(()=>window.print(),150)}
+async function pdfFile(r){
+ try{toast('جاري تجهيز الـPDF…');const docs=await api('/api/fleet/'+r.id+'/docs');const el=await buildSheet(r,docs);
+  if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  if(!window.jspdf)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  const sh=el.querySelector('.sh');el.style.cssText='position:fixed;left:-9999px;top:0';const PH=794*297/210;for(const e of sh.querySelectorAll('.nm,.gr,.lc2,table,h3,.im>div,.ft')){const o=sh.getBoundingClientRect(),b=e.getBoundingClientRect();const top=b.top-o.top,h=b.height;const pg=Math.floor(top/PH);if(h<PH-40&&Math.floor((top+h-1)/PH)!==pg){e.style.marginTop=((pg+1)*PH-top+24)+'px'}}const cv=await html2canvas(sh,{scale:2,backgroundColor:'#fff',useCORS:true});
+  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});const W=210,H=297;const ph=Math.floor(cv.width*H/W);let y=0,first=true;
+  // slice at safe points: simple fixed slicing
+  while(y<cv.height){const h=Math.min(ph,cv.height-y);const c2=document.createElement('canvas');c2.width=cv.width;c2.height=h;c2.getContext('2d').drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(!first)pdf.addPage();pdf.addImage(c2.toDataURL('image/jpeg',.92),'JPEG',0,0,W,h*W/cv.width);first=false;y+=h}
+  pdf.save('ملف-'+(r.driver||r.plate||r.id)+'.pdf');toast('تم تنزيل الـPDF')
+ }catch(e){toast(e.message||'حصل خطأ في الـPDF')}}
 async function profile(id){
  const r=data.find(x=>x.id===id);if(!r)return;const docs=await api('/api/fleet/'+id+'/docs');const a=st(r.car_exp),b=st(r.drv_exp);
  const byKind=k=>docs.filter(d=>d.kind===k);
@@ -172,7 +217,7 @@ async function profile(id){
  <div class="two pf"><div class="card"><small>السيارة</small><br><b>${esc(r.vtype)} ${esc(r.model)}</b><br>${esc(r.plate)}<br>${esc(r.affil)}</div><div class="card"><small>رخصة السيارة</small><br><b>${esc(r.car_exp)}</b><br><span class="b ${a[0]}">${a[1]}</span></div></div>
  <div class="two pf" style="margin-top:10px"><div class="card"><small>رخصة السائق</small><br><b>${esc(r.drv_exp)}</b><br><span class="b ${b[0]}">${b[1]}</span></div><div class="card"><small>ملاحظات</small><br>${esc(r.notes)||'-'}</div></div>
  <h3 style="margin:16px 0 8px">الوثائق</h3><div class="dg">${DOCK.map((k,i)=>{const f=byKind(k);return`<div class="dc"><div class="th" data-open="${f[0]?f[0].id:''}" data-mime="${f[0]?f[0].mime:''}">${f[0]&&f[0].mime.startsWith('image')?`<img src="/api/docs/${f[0].id}" loading="lazy">`:f[0]?'PDF':'لا توجد صورة'}</div><small>${DOCN[i]}</small><br><span class="b ${r.docs[i]?'g':'r'}">${r.docs[i]?'مكتمل':'ناقص'}</span>${isAdmin()?`<div style="margin-top:6px"><button class="sm" data-up="${k}">📷 تصوير / رفع</button></div>`:''}${f[0]&&isAdmin()?`<div style="margin-top:4px"><button class="sec sm" data-del="${f[0].id}">حذف</button></div>`:''}</div>`}).join('')}</div>
- <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">${isAdmin()?'<button id="ed">تعديل البيانات</button><button class="sec" id="rm" style="color:var(--bad)">حذف السجل</button>':''}<button class="sec" id="hi">سجل التعديلات</button></div><div id="hist"></div>
+ <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">${isAdmin()?'<button id="ed">تعديل البيانات</button><button class="sec" id="rm" style="color:var(--bad)">حذف السجل</button>':''}<button class="sec" id="hi">سجل التعديلات</button><button id="pr" style="background:#0b7a3b">${ic('doc')} طباعة</button><button id="pd" class="red">${ic('down')} PDF</button></div><div id="hist"></div>
  <input type="file" id="fi" accept="image/*,application/pdf" capture="environment" hidden>`);
  o.querySelector('#x').onclick=()=>o.remove();
  o.querySelectorAll('[data-open]').forEach(t=>t.onclick=()=>{if(t.dataset.open)window.open('/api/docs/'+t.dataset.open,'_blank')});
@@ -182,6 +227,7 @@ async function profile(id){
  o.querySelectorAll('[data-del]').forEach(bt=>bt.onclick=async()=>{if(confirm('حذف الوثيقة؟')){await api('/api/docs/'+bt.dataset.del,{method:'DELETE'});await load();o.remove();profile(id)}});
  if(o.querySelector('#ed'))o.querySelector('#ed').onclick=()=>{o.remove();editor(r)};
  if(o.querySelector('#rm'))o.querySelector('#rm').onclick=async()=>{if(confirm('تأكيد حذف السجل؟ (ممكن التراجع من سجل التعديلات)')){await api('/api/fleet/'+id,{method:'DELETE'});await load();o.remove();render();toast('تم الحذف')}};
+ o.querySelector('#pr').onclick=()=>printFile(r);o.querySelector('#pd').onclick=()=>pdfFile(r);
  o.querySelector('#hi').onclick=async()=>{const l=await api('/api/audit?id='+id);o.querySelector('#hist').innerHTML='<h3 style="margin:14px 0 6px">التعديلات</h3>'+(l.map(a=>`<div style="padding:6px 0;border-bottom:1px solid #eee;font-size:13px">${new Date(a.ts).toLocaleString('ar-EG')} · ${esc(a.username)} · ${a.action}</div>`).join('')||'لا يوجد')}}
 function prep(f){return new Promise((res,rej)=>{if(f.type==='application/pdf'){if(f.size>2e6)return rej(new Error('الـPDF أكبر من 2 ميجا'));const fr=new FileReader();fr.onload=()=>res({mime:f.type,data:fr.result.split(',')[1]});return fr.readAsDataURL(f)}
  const img=new Image();img.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res({mime:'image/jpeg',data:c.toDataURL('image/jpeg',.72).split(',')[1]})};img.onerror=()=>rej(new Error('الصورة مش مقروءة'));img.src=URL.createObjectURL(f)})}
