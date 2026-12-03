@@ -17,6 +17,13 @@ if (process.env.DATABASE_URL) {
 }
 const q = (t, p) => pool.query(t, p);
 const SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
+const SESSION_DAYS = 90;
+const SESSION_MAX_AGE = SESSION_DAYS * 86400;
+const cookieFlags = `HttpOnly; Path=/; SameSite=Strict${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
+function setSession(res, u) {
+  const t = jwt.sign({ u: u.username, role: u.role }, SECRET, { expiresIn: SESSION_DAYS + 'd' });
+  res.setHeader('Set-Cookie', `t=${t}; ${cookieFlags}; Max-Age=${SESSION_MAX_AGE}`);
+}
 const FIELDS = ['line', 'affil', 'vtype', 'model', 'plate', 'car_exp', 'company', 'driver', 'drv_exp', 'notes'];
 const DOCKINDS = ['car_license', 'driver_license', 'drug_test', 'medical', 'police_record', 'safe_driving', 'other'];
 
@@ -48,7 +55,13 @@ app.use(express.static(path.join(__dirname, 'public')));
 const tries = {};
 function cookie(req) { return Object.fromEntries((req.headers.cookie || '').split(';').map(s => s.trim().split('=')).filter(a => a[0])); }
 function auth(req, res, next) {
-  try { req.user = jwt.verify(cookie(req).t, SECRET); next(); } catch (e) { res.status(401).json({ error: 'login' }); }
+  try {
+    req.user = jwt.verify(cookie(req).t, SECRET);
+    // sliding session: an active user gets a fresh 90-day cookie at most once a day
+    const now = Math.floor(Date.now() / 1000);
+    if (!req.user.iat || now - req.user.iat > 86400) setSession(res, { username: req.user.u, role: req.user.role });
+    next();
+  } catch (e) { res.status(401).json({ error: 'login' }); }
 }
 const admin = (req, res, next) => req.user.role === 'admin' ? next() : res.status(403).json({ error: 'غير مسموح' });
 
@@ -68,8 +81,7 @@ app.post('/api/login', async (req, res) => {
     if (pr.rows[0] && ok(pr.rows[0].hash)) return res.status(403).json({ error: 'طلب حسابك لسه تحت المراجعة عند المدير' });
   }
   if (!u || !ok(u.hash)) { tries[k].push(now); return res.status(401).json({ error: 'بيانات الدخول غلط' }); }
-  const t = jwt.sign({ u: u.username, role: u.role }, SECRET, { expiresIn: '12h' });
-  res.setHeader('Set-Cookie', `t=${t}; HttpOnly; Path=/; SameSite=Strict; Max-Age=43200${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
+  setSession(res, u);
   res.json({ username: u.username, role: u.role });
 });
 const regTries = {};
@@ -113,7 +125,7 @@ app.delete('/api/users/:id', auth, admin, async (req, res) => {
   await q('DELETE FROM users WHERE id=$1', [u.id]);
   res.json({ ok: 1 });
 });
-app.post('/api/logout', (req, res) => { res.setHeader('Set-Cookie', 't=; Path=/; Max-Age=0'); res.json({ ok: 1 }); });
+app.post('/api/logout', (req, res) => { res.setHeader('Set-Cookie', `t=; ${cookieFlags}; Max-Age=0`); res.json({ ok: 1 }); });
 app.get('/api/me', auth, (req, res) => res.json({ username: req.user.u, role: req.user.role }));
 
 const docsOf = r => [r.d1, r.d2, r.d3, r.d4, r.d5, r.d6];
