@@ -33,6 +33,10 @@ async function init() {
     }
   }
   const u = await q('SELECT count(*)::int AS n FROM users');
+  if (u.rows[0].n > 0 && process.env.ADMIN_RESET === '1' && process.env.ADMIN_PASSWORD) {
+    await q("DELETE FROM users WHERE role='admin'");
+    u.rows[0].n = 0;
+  }
   if (u.rows[0].n === 0 && process.env.ADMIN_PASSWORD) {
     await q('INSERT INTO users(username,hash,role) VALUES($1,$2,$3)', [process.env.ADMIN_USER || 'ibrahim', bcrypt.hashSync(process.env.ADMIN_PASSWORD, 10), 'admin']);
   }
