@@ -275,7 +275,19 @@ async function log(){
  let last='',h='';l.forEach(a=>{const o=JSON.parse(a.after||a.before||'{}');const d=new Date(a.ts);const dk=d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});if(dk!==last){h+=`<div class="day">${dk}</div>`;last=dk}const m=A[a.action]||[a.action,'edit','#e6ebf3','#6b7a93'];
   h+=`<div class="ev"><div class="ei" style="background:${m[2]};color:${m[3]}">${ic(m[1])}</div><div class="tx"><b>${m[0]}: ${esc(o.driver||o.plate||o.kind||a.fleet_id)}</b><small>${esc(a.username)}${o.line?' · '+esc(o.line):''}</small></div><span class="tm">${d.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}</span>${isAdmin()&&!a.undone&&['add','edit','delete'].includes(a.action)?`<button class="sec sm" data-u="${a.id}">${ic('undo')} تراجع</button>`:a.undone?'<span class="b n">تم التراجع</span>':''}</div>`});
  $('#m').innerHTML=`<div class="pg"><div><h2>سجل التعديلات</h2><small>كل تعديل بيتسجل باسم اللي عمله، وتقدر تتراجع عنه</small></div></div><div class="tl">${h||'<div class="card" style="color:var(--mu)">لسه مفيش تعديلات</div>'}</div>`;
- document.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{await api('/api/undo/'+b.dataset.u,{method:'POST'});await load();toast('تم التراجع');log()}catch(e){toast(e.message)}})}
+ document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{
+  const a=l.find(x=>String(x.id)===b.dataset.u);if(!a)return;
+  const o=JSON.parse(a.after||a.before||'{}');const nm=(A[a.action]||[a.action])[0];const d=new Date(a.ts);
+  const who=o.driver||o.plate||('سجل #'+a.fleet_id);const sub=[o.line,o.plate].filter(Boolean).join(' · ');
+  const bf=a.before?JSON.parse(a.before):null;const LBL={line:'خط السير',plate:'رقم اللوحة',vtype:'نوع السيارة',model:'الموديل',affil:'التبعية',car_exp:'رخصة السيارة',drv_exp:'رخصة السائق',company:'الشركة',driver:'اسم السائق',notes:'ملاحظات'};
+  let what='';
+  if(a.action==='add')what='<li>هيتشال السجل من الأسطول (بياناته تفضل في السجل).</li>';
+  else if(a.action==='delete')what='<li>هيرجع السجل للأسطول ببياناته القديمة.</li>';
+  else if(bf){const ch=Object.keys(LBL).filter(k=>String(o[k]||'')!==String(bf[k]||'')).slice(0,4).map(k=>`<li>${LBL[k]}: ${esc(String(o[k]||'(فاضي)'))} ← ${esc(String(bf[k]||'(فاضي)'))}</li>`);what=ch.join('');}
+  const ov=overlay(`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">تأكيد التراجع</h2><button class="sec sm" id="x">إغلاق</button></div><div class="card" style="margin:14px 0;padding:14px"><b style="font-size:16px">${esc(who)}</b><div style="color:var(--mu);font-size:13px;margin-top:4px">${esc(sub)}</div></div><p style="color:var(--mu);margin:0 0 8px">هيترجع السجل لحالته قبل «${nm}» اللي عمله ${esc(a.username)} الساعة ${d.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}.</p>${what?`<div class="card" style="margin:0 0 12px;padding:12px"><small style="color:var(--mu)">هيرجع كده:</small><ul style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.9">${what}</ul></div>`:''}<p style="color:var(--bad);margin:0 0 16px;font-size:13px">لو السجل اتظبط بعد التعديل ده، التراجع هيرجّع البيانات القديمة.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="sec" id="cx">إلغاء</button><button class="red" id="ok">تأكيد التراجع</button></div>`);
+  ov.querySelector('#x').onclick=()=>ov.remove();ov.querySelector('#cx').onclick=()=>ov.remove();
+  ov.querySelector('#ok').onclick=async()=>{ov.remove();try{await api('/api/undo/'+a.id,{method:'POST'});await load();toast('تم التراجع');log()}catch(e){toast(e.message)}};
+ })}
 function overlay(html){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="dw"><button class="sec sm bk" type="button">${ic('back')} رجوع</button>${html}</div>`;o.querySelector('.bk').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
 
 const PAPER={A4:[210,297],A5:[148,210],A3:[297,420]};
